@@ -49,8 +49,7 @@ const nav = [
       <span></span><span></span>
     </button>
     <a href="/" class="overlay-logo">
-      <span class="overlay-logo-main">漢方舎</span>
-      <span class="overlay-logo-sub">はふり屋</span>
+      <img src="/logo_2color.png" alt="漢方舎はふり屋" class="overlay-logo-img" />
     </a>
     <nav class="nav-overlay-list">
       {nav.map(({ label, href }) => (
@@ -291,24 +290,13 @@ const nav = [
 .nav-overlay-close span:nth-child(2) { transform: translate(-50%, -50%) rotate(-45deg); }
 
 .overlay-logo {
-  display: flex;
-  flex-direction: row;
-  gap: .5em;
-  color: var(--ink);
+  display: block;
   margin-bottom: var(--sp-lg);
 }
 .overlay-logo:hover { opacity: .65; }
-.overlay-logo-main {
-  writing-mode: vertical-rl;
-  font-size: var(--text-sm);
-  font-weight: 300;
-  letter-spacing: .12em;
-}
-.overlay-logo-sub {
-  writing-mode: vertical-rl;
-  font-size: var(--text-xl);
-  font-weight: 500;
-  letter-spacing: .12em;
+.overlay-logo-img {
+  width: 200px;
+  height: auto;
 }
 
 .nav-overlay-list {

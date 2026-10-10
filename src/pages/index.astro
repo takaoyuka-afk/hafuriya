@@ -8,12 +8,15 @@ import Layout from '../layouts/Layout.astro';
   <section class="hero">
     <div class="hero-bg"></div>
     <a href="#" class="hero-contact">お問合せ</a>
+    <div class="hero-mark-wrap">
+      <img src="/mark.png" alt="" class="hero-mark" aria-hidden="true" />
+    </div>
     <div class="hero-content">
       <div class="hero-text-wrap">
         <h1 class="hero-title vertical">
           なぜ今、<br>その不調が<br>起きているのか。
         </h1>
-        <p class="hero-sub vertical">一緒に探しましょう。</p>
+        <p class="hero-sub vertical">手がかりは、あなたの中に。</p>
       </div>
       <div class="hero-bottom">
         <p class="hero-name">漢方舎はふり屋</p>
@@ -69,7 +72,7 @@ import Layout from '../layouts/Layout.astro';
       </div>
       <div class="concept-body">
         <div class="divider-h"></div>
-        <h2 class="section-title">はふり屋とは</h2>
+        <h2 class="section-title">漢方舎はふり屋とは</h2>
         <p class="concept-text">
           漢方薬をただ販売することが目的ではなく、「なぜ今その不調が起きているのか」を一緒に探していくことを大切にしています。
         </p>
@@ -193,8 +196,8 @@ import Layout from '../layouts/Layout.astro';
       </div>
       <div class="profile-body">
         <div class="divider-h"></div>
-        <h2 class="section-title">代表 太田正芳</h2>
-        <p class="profile-text">東京都杉並区久我山で、漢方カウンセリング専門店「漢方舎はふり屋」を営んでいます。一人ひとりの体質や生活習慣に寄り添い、自分の力で健康を取り戻せるようサポートすることを使命としています。</p>
+        <h2 class="section-title">店主 太田さとみ</h2>
+        <p class="profile-text">東京都杉並区久我山で、漢方カウンセリング専門店「漢方舎はふり屋」を営んでいます。「なぜ今その不調が起きているのか」を一緒に探していくことを大切にし、体調だけでなく食事・睡眠・ストレスなど生活全体を丁寧にお伺いします。東洋医学の知識に加え、生まれた時の星の配置を解析した「星詠み」を活用した独自のサポートで、あなたが自分の力で健康を取り戻せるようお手伝いします。</p>
         <a href="/about" class="btn btn-outline">プロフィールを見る</a>
       </div>
     </div>
@@ -293,8 +296,8 @@ import Layout from '../layouts/Layout.astro';
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(to right, rgba(30,36,32,.65) 0%, rgba(30,36,32,.25) 100%),
-    linear-gradient(to bottom, #1E2420 0%, #2C3B35 50%, #1a2820 100%);
+    linear-gradient(to right, rgba(26,158,151,.6) 0%, rgba(26,158,151,.2) 100%),
+    linear-gradient(to bottom, #1a9e97 0%, #20b2aa 50%, #178f89 100%);
 }
 .hero-content {
   position: relative;
@@ -345,6 +348,19 @@ import Layout from '../layouts/Layout.astro';
   color: rgba(255,255,255,.6);
   margin-bottom: var(--sp-sm);
 }
+.hero-mark-wrap {
+  position: absolute;
+  left: var(--sp-2xl);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+  opacity: .55;
+}
+.hero-mark {
+  width: 180px;
+  height: auto;
+}
+
 .hero-scroll {
   position: absolute;
   right: var(--sp-lg);
@@ -527,8 +543,8 @@ import Layout from '../layouts/Layout.astro';
 .section-cta { text-align: center; }
 
 /* ─── Profile preview ─── */
-.profile-inner { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2xl); align-items: center; }
-.profile-img-wrap { order: 2; }
+.profile-inner { display: grid; grid-template-columns: 1fr auto; gap: var(--sp-2xl); align-items: center; }
+.profile-img-wrap { order: 2; width: 220px; }
 .profile-body { order: 1; display: flex; flex-direction: column; gap: var(--sp-md); }
 .profile-img { aspect-ratio: 3 / 4; }
 .profile-text { line-height: 2.1; letter-spacing: .05em; }
@@ -542,7 +558,7 @@ import Layout from '../layouts/Layout.astro';
 .access-row dd { font-size: var(--text-sm); line-height: 2; white-space: nowrap; }
 
 /* ─── Reserve CTA ─── */
-.reserve-cta { background: var(--ink); color: var(--white); padding-block: var(--sp-3xl); }
+.reserve-cta { background: var(--accent); color: var(--white); padding-block: var(--sp-3xl); }
 .reserve-cta-inner { display: flex; gap: var(--sp-2xl); align-items: center; }
 .reserve-cta-titles { display: flex; gap: var(--sp-md); flex-shrink: 0; }
 .reserve-cta-title { font-size: var(--text-2xl); font-weight: 300; letter-spacing: .15em; }

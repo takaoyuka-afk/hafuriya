@@ -21,7 +21,9 @@ const sns = [
   <div class="footer-inner container">
     <div class="footer-top">
       <div class="footer-info">
-        <p class="footer-name">漢方舎はふり屋</p>
+        <a href="/" class="footer-logo-wrap">
+          <img src="/logo_2color.png" alt="漢方舎はふり屋" class="footer-logo-img" />
+        </a>
         <address>
           <p>〒168-0082</p>
           <p>東京都杉並区久我山３－２４－９</p>
@@ -50,6 +52,7 @@ const sns = [
     </div>
 
     <div class="footer-bottom">
+      <a href="/tenpo" class="footer-legal">店舗管理及び運営に関する事項</a>
       <small>&copy; 2025 漢方舎はふり屋. All rights reserved.</small>
     </div>
   </div>
@@ -57,7 +60,7 @@ const sns = [
 
 <style>
 .site-footer {
-  background: var(--ink);
+  background: var(--accent);
   color: rgba(248, 246, 241, .75);
   padding-top: var(--sp-3xl);
   padding-bottom: var(--sp-xl);
@@ -75,12 +78,15 @@ const sns = [
   margin-bottom: var(--sp-lg);
 }
 
-.footer-name {
-  font-size: var(--text-md);
-  font-weight: 500;
-  color: var(--base);
-  letter-spacing: .1em;
+.footer-logo-wrap {
+  display: block;
   margin-bottom: var(--sp-md);
+}
+.footer-logo-wrap:hover { opacity: .75; }
+.footer-logo-img {
+  width: 180px;
+  height: auto;
+  filter: brightness(0) invert(1);
 }
 
 address {
@@ -130,9 +136,25 @@ address {
 }
 
 .footer-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-sm);
   text-align: center;
   color: rgba(248, 246, 241, .3);
   letter-spacing: .1em;
+}
+
+.footer-legal {
+  font-size: var(--text-xs);
+  color: rgba(248, 246, 241, .5);
+  letter-spacing: .08em;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.footer-legal:hover {
+  color: rgba(248, 246, 241, .8);
+  opacity: 1;
 }
 
 @media (max-width: 768px) {
