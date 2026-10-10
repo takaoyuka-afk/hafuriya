@@ -139,11 +139,11 @@ a:hover { opacity: .7; }
 
 .btn-outline {
   background: transparent;
-  color: #2C3B35;
-  border-color: #2C3B35;
+  color: var(--ink);
+  border-color: var(--ink);
 }
 .btn-outline:hover {
-  background: #2C3B35;
+  background: var(--ink);
   color: var(--white);
   opacity: 1;
 }
@@ -156,5 +156,17 @@ a:hover { opacity: .7; }
 .btn-outline-white:hover {
   background: var(--white);
   color: var(--ink);
+  opacity: 1;
+}
+
+.btn-primary {
+  background: #1E2420;
+  color: var(--white);
+  border-color: #1E2420;
+  font-weight: 500;
+}
+.btn-primary:hover {
+  background: #111a16;
+  border-color: #111a16;
   opacity: 1;
 }
