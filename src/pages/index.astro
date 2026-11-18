@@ -6,28 +6,33 @@ import Layout from '../layouts/Layout.astro';
 
   <!-- ① Hero -->
   <section class="hero">
-    <div class="hero-bg"></div>
-    <a href="#" class="hero-contact">お問合せ</a>
-    <div class="hero-mark-wrap">
-      <img src="/mark.png" alt="" class="hero-mark" aria-hidden="true" />
-    </div>
-    <div class="hero-content">
-      <div class="hero-text-wrap">
-        <h1 class="hero-title vertical">
-          なぜ今、<br>その不調が<br>起きているのか。
+
+    <div class="hero-band-top"></div>
+
+    <div class="hero-stage">
+      <!-- ロゴ列 -->
+      <div class="hero-logo-col">
+        <img src="/mark.png" alt="" class="hero-emblem" aria-hidden="true" />
+      </div>
+
+      <!-- テキストエリア -->
+      <div class="hero-card">
+        <p class="hero-sub-copy vertical">手がかりは、あなたの中に。</p>
+        <h1 class="hero-headline">
+          なぜ今、<br>その不調が<br>おきているのか。
         </h1>
-        <p class="hero-sub vertical">手がかりは、あなたの中に。</p>
       </div>
-      <div class="hero-bottom">
-        <p class="hero-name">漢方舎はふり屋</p>
-        <p class="hero-location">東京都杉並区久我山</p>
-        <a href="/contact" class="btn btn-outline-white">ご予約はこちら</a>
+
+      <div class="hero-scroll">
+        <span class="vertical">scroll</span>
+        <div class="scroll-line"></div>
       </div>
     </div>
-    <div class="hero-scroll">
-      <span class="vertical">scroll</span>
-      <div class="scroll-line"></div>
+
+    <div class="hero-band-bottom">
+      <a href="/contact" class="btn btn-outline-white">ご予約はこちら</a>
     </div>
+
   </section>
 
   <!-- ② こんな方へ -->
@@ -188,17 +193,72 @@ import Layout from '../layouts/Layout.astro';
     </div>
   </section>
 
-  <!-- ⑦ 代表プロフィール -->
-  <section class="profile-preview section-pad">
-    <div class="profile-inner container">
-      <div class="profile-img-wrap">
-        <div class="placeholder-img profile-img"></div>
+  <!-- ⑦.5 お客様の声 pickup -->
+  <section class="voice-preview section-pad">
+    <div class="container">
+      <div class="section-head-center">
+        <div class="divider"></div>
+        <h2 class="section-title">お客様の声</h2>
       </div>
-      <div class="profile-body">
-        <div class="divider-h"></div>
-        <h2 class="section-title">店主 太田さとみ</h2>
-        <p class="profile-text">東京都杉並区久我山で、漢方カウンセリング専門店「漢方舎はふり屋」を営んでいます。「なぜ今その不調が起きているのか」を一緒に探していくことを大切にし、体調だけでなく食事・睡眠・ストレスなど生活全体を丁寧にお伺いします。東洋医学の知識に加え、生まれた時の星の配置を解析した「星詠み」を活用した独自のサポートで、あなたが自分の力で健康を取り戻せるようお手伝いします。</p>
-        <a href="/about" class="btn btn-outline">プロフィールを見る</a>
+      <div class="voice-preview-grid">
+
+        <div class="voice-pick">
+          <div class="voice-pick-top">
+            <div class="voice-pick-avatar" aria-hidden="true">
+              <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="40" cy="40" r="40" fill="#e8f5f4"/>
+                <circle cx="40" cy="27" r="12" fill="#20b2aa" opacity="0.5"/>
+                <path d="M15 76 C15 54 26 46 40 46 C54 46 65 54 65 76" fill="#20b2aa" opacity="0.35"/>
+              </svg>
+            </div>
+            <div class="voice-pick-meta">
+              <p class="voice-pick-person">40代・女性</p>
+              <p class="voice-pick-symptom">更年期・疲れやすい・メンタル低下</p>
+            </div>
+          </div>
+          <p class="voice-pick-headline">「毎回、ナイス処方です」</p>
+          <p class="voice-pick-body">漢方のおかげで身体に自信が持てるようになり、いい流れで転職に成功。だいぶ幸福度が増しました。信じて飲み続けてよかったです。</p>
+        </div>
+
+        <div class="voice-pick">
+          <div class="voice-pick-top">
+            <div class="voice-pick-avatar" aria-hidden="true">
+              <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="40" cy="40" r="40" fill="#ddeeed"/>
+                <circle cx="40" cy="27" r="13" fill="#20b2aa" opacity="0.55"/>
+                <path d="M11 76 C11 52 24 46 40 46 C56 46 69 52 69 76" fill="#20b2aa" opacity="0.4"/>
+              </svg>
+            </div>
+            <div class="voice-pick-meta">
+              <p class="voice-pick-person">30代・男性</p>
+              <p class="voice-pick-symptom">不眠・だるさ・メンタル</p>
+            </div>
+          </div>
+          <p class="voice-pick-headline">「心と身体が繋がっている、というのをすごく実感しました」</p>
+          <p class="voice-pick-body">マニュアル通りに処方するだけではなく、ただの雑談のようなところからも見えにくい症状を見つけて、深い根本の部分までアプローチしていただけます。</p>
+        </div>
+
+        <div class="voice-pick">
+          <div class="voice-pick-top">
+            <div class="voice-pick-avatar" aria-hidden="true">
+              <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="40" cy="40" r="40" fill="#e8f5f4"/>
+                <circle cx="40" cy="27" r="12" fill="#20b2aa" opacity="0.5"/>
+                <path d="M15 76 C15 54 26 46 40 46 C54 46 65 54 65 76" fill="#20b2aa" opacity="0.35"/>
+              </svg>
+            </div>
+            <div class="voice-pick-meta">
+              <p class="voice-pick-person">40代・女性</p>
+              <p class="voice-pick-symptom">不妊</p>
+            </div>
+          </div>
+          <p class="voice-pick-headline">「46歳で授かることができました」</p>
+          <p class="voice-pick-body">太田先生とお話しすること自体がとても楽しく、良いリフレッシュにもなりました。最後と決めていた治療が成功し、46歳で授かることができました。幸せを噛み締めています。</p>
+        </div>
+
+      </div>
+      <div class="section-cta">
+        <a href="/voice" class="btn btn-outline">すべての声を見る（全22件）</a>
       </div>
     </div>
   </section>
@@ -268,99 +328,89 @@ import Layout from '../layouts/Layout.astro';
 <style>
 /* ─── Hero ─── */
 .hero {
-  position: relative;
-  min-height: 100svh;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-  color: var(--white);
-}
-.hero-contact {
-  position: absolute;
-  top: var(--sp-lg);
-  right: var(--sp-lg);
-  z-index: 2;
-  font-size: var(--text-xs);
-  letter-spacing: .2em;
-  color: rgba(255,255,255,.8);
-  border-bottom: 1px solid rgba(255,255,255,.4);
-  padding-bottom: .2em;
-  transition: color var(--transition), border-color var(--transition);
-}
-.hero-contact:hover {
-  color: var(--white);
-  border-bottom-color: var(--white);
-  opacity: 1;
-}
-.hero-bg {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(to right, rgba(26,158,151,.6) 0%, rgba(26,158,151,.2) 100%),
-    linear-gradient(to bottom, #1a9e97 0%, #20b2aa 50%, #178f89 100%);
-}
-.hero-content {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  max-width: 1100px;
-  margin-inline: auto;
-  padding: var(--sp-3xl) var(--sp-lg);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   min-height: 100svh;
-}
-.hero-text-wrap {
-  display: flex;
-  gap: var(--sp-lg);
-  align-items: flex-start;
-  justify-content: flex-end;
-  padding-top: var(--sp-3xl);
-}
-.hero-title {
-  font-size: var(--text-3xl);
-  font-weight: 300;
-  letter-spacing: .18em;
-  line-height: 2;
-}
-.hero-sub {
-  font-size: var(--text-xl);
-  font-weight: 300;
-  letter-spacing: .2em;
-  color: rgba(255,255,255,.7);
-  align-self: flex-end;
-  order: -1;
-}
-.hero-bottom {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-sm);
-}
-.hero-name {
-  font-size: var(--text-md);
-  letter-spacing: .2em;
-  font-weight: 300;
-}
-.hero-location {
-  font-size: var(--text-xs);
-  letter-spacing: .25em;
-  color: rgba(255,255,255,.6);
-  margin-bottom: var(--sp-sm);
-}
-.hero-mark-wrap {
-  position: absolute;
-  left: var(--sp-2xl);
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 1;
-  opacity: .55;
-}
-.hero-mark {
-  width: 180px;
-  height: auto;
 }
 
+/* ティールバンド */
+.hero-band-top,
+.hero-band-bottom {
+  background: var(--accent);
+  flex-shrink: 0;
+  height: 68px;
+}
+.hero-band-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 和紙テクスチャステージ */
+.hero-stage {
+  flex: 1;
+  display: flex;
+  align-items: stretch;
+  position: relative;
+  overflow: hidden;
+  background-image: url('/japanese-paper.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* ロゴ列 */
+.hero-logo-col {
+  flex: 0 0 40%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-md);
+  padding: var(--sp-2xl);
+}
+.hero-emblem {
+  width: 180px;
+  height: auto;
+  filter: brightness(0.08);
+  mix-blend-mode: multiply;
+}
+
+/* テキストエリア（ギザギザなし・和紙背景と一体化） */
+.hero-card {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-md);
+  padding: var(--sp-3xl) clamp(2rem, 5%, 5rem);
+  background: transparent;
+  border-left: 1px solid rgba(100,80,50,.18);
+}
+/* メインコピーは縦書き（必須） */
+.hero-headline {
+  writing-mode: vertical-rl;
+  font-size: clamp(2.2rem, 4vw, 3.5rem);
+  font-weight: 400;
+  letter-spacing: .12em;
+  line-height: 1.3;
+  color: #1e2460;
+  flex-shrink: 0;
+}
+.hero-sub-copy {
+  writing-mode: vertical-rl;
+  font-size: clamp(1rem, 1.5vw, 1.3rem);
+  font-weight: 300;
+  letter-spacing: .22em;
+  color: #3a4080;
+  line-height: 2.2;
+  flex-shrink: 0;
+  align-self: flex-end;
+  padding-bottom: .5em;
+  opacity: .85;
+}
+
+/* スクロールインジケーター */
 .hero-scroll {
   position: absolute;
   right: var(--sp-lg);
@@ -371,12 +421,12 @@ import Layout from '../layouts/Layout.astro';
   gap: var(--sp-sm);
   font-size: var(--text-xs);
   letter-spacing: .2em;
-  color: rgba(255,255,255,.5);
+  color: rgba(80,60,40,.4);
 }
 .scroll-line {
   width: 1px;
-  height: 60px;
-  background: linear-gradient(to bottom, rgba(255,255,255,.5), transparent);
+  height: 50px;
+  background: linear-gradient(to bottom, rgba(80,60,40,.4), transparent);
   animation: scrollLine 2s ease-in-out infinite;
 }
 @keyframes scrollLine {
@@ -549,6 +599,43 @@ import Layout from '../layouts/Layout.astro';
 .profile-img { aspect-ratio: 3 / 4; }
 .profile-text { line-height: 2.1; letter-spacing: .05em; }
 
+/* ─── Voice preview ─── */
+.voice-preview { background: var(--base-dark); }
+.voice-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-lg);
+  margin-bottom: var(--sp-2xl);
+}
+.voice-pick {
+  background: var(--base);
+  padding: var(--sp-xl) var(--sp-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-md);
+}
+.voice-pick-top { display: flex; align-items: center; gap: var(--sp-md); }
+.voice-pick-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.voice-pick-avatar svg { display: block; width: 100%; height: 100%; }
+.voice-pick-meta { display: flex; flex-direction: column; gap: 4px; }
+.voice-pick-person { font-size: var(--text-xs); color: var(--accent); letter-spacing: .12em; }
+.voice-pick-symptom { font-size: var(--text-xs); color: var(--text-light); letter-spacing: .05em; line-height: 1.6; }
+.voice-pick-headline {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  letter-spacing: .05em;
+  line-height: 1.8;
+  border-left: 2px solid var(--accent);
+  padding-left: var(--sp-md);
+}
+.voice-pick-body { font-size: var(--text-sm); line-height: 2.1; color: var(--text-light); letter-spacing: .05em; flex: 1; }
+
 /* ─── Access preview ─── */
 .access-inner { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2xl); align-items: start; }
 .access-info { display: flex; flex-direction: column; gap: var(--sp-xl); }
@@ -568,12 +655,23 @@ import Layout from '../layouts/Layout.astro';
 
 /* ─── Responsive ─── */
 @media (max-width: 900px) {
-  .features-grid, .menu-grid { grid-template-columns: 1fr 1fr; }
+  .features-grid, .menu-grid, .voice-preview-grid { grid-template-columns: 1fr 1fr; }
+  .hero-logo-col { flex: 0 0 36%; }
 }
 @media (max-width: 768px) {
+  .hero-stage { flex-direction: column; align-items: stretch; }
+  .hero-logo-col { flex: 0 0 auto; padding-block: var(--sp-xl); }
+  .hero-emblem { width: 130px; }
+  .hero-card {
+    border-left: none;
+    border-top: 1px solid rgba(100,80,50,.18);
+    padding: var(--sp-xl);
+    gap: var(--sp-lg);
+  }
+  .hero-headline { font-size: clamp(1.6rem, 7vw, 2.5rem); }
   .concept-inner, .profile-inner, .access-inner { grid-template-columns: 1fr; }
   .profile-img-wrap, .profile-body { order: 0; }
-  .features-grid, .menu-grid { grid-template-columns: 1fr; }
+  .features-grid, .menu-grid, .voice-preview-grid { grid-template-columns: 1fr; }
   .reserve-cta-inner { flex-direction: column; text-align: center; }
   .reserve-cta-titles { flex-direction: row; }
   .reserve-cta-title { writing-mode: horizontal-tb; }

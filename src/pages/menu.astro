@@ -1,0 +1,160 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+---
+
+<Layout title="メニュー・料金" description="漢方舎はふり屋のメニューと料金についてご案内します。">
+
+  <Breadcrumb items={[{ label: 'ホーム', href: '/' }, { label: 'メニュー・料金' }]} />
+
+  <div class="page-hero">
+    <p class="section-label">menu</p>
+    <h1 class="page-title">メニュー・料金</h1>
+  </div>
+
+  <!-- 漢方カウンセリング -->
+  <section class="section-pad">
+    <div class="container">
+      <p class="section-label">counseling</p>
+      <div class="divider-h"></div>
+      <h2 class="section-title">漢方カウンセリング</h2>
+      <p class="menu-intro">
+        お一人おひとりの体質・生活習慣・ご希望を丁寧にお伺いし、最適な漢方薬と養生法をご提案します。
+        初めての方も、どうぞお気軽にご来店ください。
+      </p>
+
+      <div class="menu-table-wrap">
+        <table class="menu-table">
+          <thead>
+            <tr>
+              <th>メニュー</th>
+              <th>所要時間</th>
+              <th>料金</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>初回カウンセリング</td>
+              <td>約60〜90分</td>
+              <td>料金はお問い合わせください</td>
+            </tr>
+            <tr>
+              <td>継続カウンセリング</td>
+              <td>約30〜60分</td>
+              <td>料金はお問い合わせください</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="menu-note">※料金の詳細は準備中です。お電話またはLINEにてお気軽にお問い合わせください。</p>
+      </div>
+
+      <div class="menu-includes">
+        <h3 class="menu-includes-title">カウンセリングに含まれること</h3>
+        <ul class="menu-includes-list">
+          <li>体質・ライフスタイルの詳細ヒアリング</li>
+          <li>東洋医学の視点からの体質診断</li>
+          <li>漢方薬の選定・提案</li>
+          <li>食養生・生活習慣のアドバイス</li>
+          <li>アフターフォロー（次回来店時）</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 取り扱い商品 -->
+  <section class="section-pad bg-dark">
+    <div class="container">
+      <p class="section-label">products</p>
+      <div class="divider-h"></div>
+      <h2 class="section-title">取り扱い商品</h2>
+      <p class="menu-intro">
+        日々のセルフケアをより手軽に実践していただくための商品を取り揃えています。詳細は店頭にてご確認ください。
+      </p>
+      <div class="products-grid">
+        <div class="product-card">
+          <h3 class="product-title vertical">漢方薬</h3>
+          <p>カウンセリングでご提案した漢方薬をお取り扱いしています。</p>
+        </div>
+        <div class="product-card">
+          <h3 class="product-title vertical">健康食品・<br>健康茶</h3>
+          <p>体質や季節に合わせたセルフケアのための健康食品・健康茶を取り揃えています。</p>
+        </div>
+        <div class="product-card">
+          <h3 class="product-title vertical">化粧品・<br>美容</h3>
+          <p>東洋医学の視点から選んだ、美と健康にまつわる関連商品を取り揃えています。オンラインショップへの掲載はなく、写真と商品情報にてご案内しております。詳細はお気軽にお問い合わせください。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ご予約CTA -->
+  <section class="section-pad">
+    <div class="container cta-center">
+      <p class="section-label">reservation</p>
+      <div class="divider"></div>
+      <h2 class="section-title vertical">ご予約・<br>お問い合わせ</h2>
+      <p>料金の詳細やご不明な点は、お気軽にお問い合わせください。</p>
+      <div class="cta-btns">
+        <a href="/contact" class="btn btn-accent">ウェブ予約フォーム</a>
+        <a href="https://s.lmes.jp/landing-qr/2008346574-nobP7yVk?uLand=L017rk"
+          target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+          公式LINEはこちら
+        </a>
+      </div>
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+.page-hero {
+  padding-top: var(--sp-xl);
+  padding-bottom: var(--sp-3xl);
+  padding-inline: var(--sp-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-md);
+  max-width: 1100px;
+  margin-inline: auto;
+}
+.page-title { font-size: var(--text-2xl); font-weight: 300; letter-spacing: .15em; }
+
+.section-pad { padding-block: var(--sp-3xl); }
+.bg-dark { background: var(--base-dark); }
+.divider-h { width: 3rem; height: 1px; background: var(--accent); margin-block: var(--sp-sm); }
+
+.menu-intro { max-width: 640px; line-height: 2.1; margin-block: var(--sp-lg); letter-spacing: .05em; }
+
+.menu-table-wrap { margin-block: var(--sp-xl); overflow-x: auto; }
+.menu-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.menu-table th, .menu-table td {
+  padding: var(--sp-md) var(--sp-lg);
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  letter-spacing: .05em;
+  line-height: 1.8;
+}
+.menu-table th { font-weight: 500; color: var(--text-light); font-size: var(--text-xs); letter-spacing: .1em; }
+.menu-note { font-size: var(--text-xs); color: var(--text-light); margin-top: var(--sp-sm); letter-spacing: .05em; }
+
+.menu-includes { margin-top: var(--sp-2xl); padding: var(--sp-xl); border: 1px solid var(--border); }
+.menu-includes-title { font-size: var(--text-sm); font-weight: 500; letter-spacing: .1em; margin-bottom: var(--sp-md); }
+.menu-includes-list { list-style: none; display: flex; flex-direction: column; gap: var(--sp-sm); }
+.menu-includes-list li { font-size: var(--text-sm); line-height: 1.8; padding-left: var(--sp-md); position: relative; }
+.menu-includes-list li::before { content: '—'; position: absolute; left: 0; color: var(--accent); }
+
+.products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-lg); margin-top: var(--sp-xl); }
+.product-card { background: var(--base); padding: var(--sp-xl) var(--sp-lg); display: flex; flex-direction: column; gap: var(--sp-md); border-top: 2px solid var(--accent); }
+.product-title { font-size: var(--text-lg); font-weight: 300; letter-spacing: .12em; height: 5em; color: var(--ink); }
+.product-card p { font-size: var(--text-sm); line-height: 2; color: var(--text-light); }
+
+.cta-center { display: flex; flex-direction: column; align-items: center; gap: var(--sp-md); text-align: center; }
+.cta-center p { font-size: var(--text-md); line-height: 2; }
+.cta-btns { display: flex; gap: var(--sp-md); flex-wrap: wrap; justify-content: center; margin-top: var(--sp-md); }
+
+@media (max-width: 768px) {
+  .products-grid { grid-template-columns: 1fr; }
+  .cta-btns { flex-direction: column; width: 100%; }
+  .cta-btns .btn { width: 100%; justify-content: center; }
+}
+</style>

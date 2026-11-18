@@ -1,0 +1,263 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+---
+
+<Layout title="ご予約・お問い合わせ" description="漢方舎はふり屋へのご予約・お問い合わせはこちらから。">
+
+  <Breadcrumb items={[{ label: 'ホーム', href: '/' }, { label: 'ご予約・お問い合わせ' }]} />
+
+  <div class="page-hero">
+    <p class="section-label">contact</p>
+    <h1 class="page-title">ご予約・お問い合わせ</h1>
+  </div>
+
+  <section class="section-pad">
+    <div class="container contact-wrap">
+
+      <!-- LINE誘導 -->
+      <div class="contact-line">
+        <p class="section-label">line</p>
+        <div class="divider-h"></div>
+        <h2 class="section-title">公式LINEからのご予約</h2>
+        <p class="contact-desc">
+          公式LINEへご登録いただくと、ご予約・お問い合わせをスムーズにご利用いただけます。
+          登録後、メッセージにてお気軽にご連絡ください。
+        </p>
+        <a
+          href="https://s.lmes.jp/landing-qr/2008346574-nobP7yVk?uLand=L017rk"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-line"
+        >
+          公式LINEで予約する
+        </a>
+      </div>
+
+      <div class="contact-divider">
+        <span>または</span>
+      </div>
+
+      <!-- フォーム -->
+      <div class="contact-form-wrap">
+        <p class="section-label">form</p>
+        <div class="divider-h"></div>
+        <h2 class="section-title">ウェブフォームからのご予約</h2>
+        <p class="contact-desc">
+          下記フォームにご記入の上、送信してください。２営業日以内にご返信いたします。
+        </p>
+
+        <form class="contact-form" name="contact" method="POST" data-netlify="true">
+          <input type="hidden" name="form-name" value="contact" />
+
+          <div class="form-group">
+            <label for="name" class="form-label">お名前 <span class="required">必須</span></label>
+            <input type="text" id="name" name="name" class="form-input" placeholder="山田 花子" required />
+          </div>
+
+          <div class="form-group">
+            <label for="email" class="form-label">メールアドレス <span class="required">必須</span></label>
+            <input type="email" id="email" name="email" class="form-input" placeholder="example@email.com" required />
+          </div>
+
+          <div class="form-group">
+            <label for="phone" class="form-label">電話番号</label>
+            <input type="tel" id="phone" name="phone" class="form-input" placeholder="090-0000-0000" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">ご来店希望日時 <span class="required">必須</span></label>
+            <input type="text" name="date1" class="form-input" placeholder="第1希望：例）11月15日（土）午前" required />
+            <input type="text" name="date2" class="form-input" placeholder="第2希望：例）11月18日（火）午後" style="margin-top: var(--sp-sm);" />
+          </div>
+
+          <div class="form-group">
+            <label for="type" class="form-label">ご来院の種別 <span class="required">必須</span></label>
+            <select id="type" name="type" class="form-select" required>
+              <option value="">選択してください</option>
+              <option value="初回">初回カウンセリング</option>
+              <option value="継続">継続カウンセリング</option>
+              <option value="inquiry">その他お問い合わせ</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message" class="form-label">ご相談内容・ご質問</label>
+            <textarea id="message" name="message" class="form-textarea" rows="6" placeholder="気になる症状やご質問など、お気軽にお書きください。"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-check">
+              <input type="checkbox" name="privacy" required />
+              <span>
+                <a href="/privacy" target="_blank">プライバシーポリシー</a>に同意する
+              </span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-accent form-submit">送信する</button>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 基本情報 -->
+  <section class="section-pad bg-dark">
+    <div class="container info-strip">
+      <div class="info-item">
+        <p class="info-label vertical">電話</p>
+        <a href="tel:07083088588" class="info-value">070-8308-8588</a>
+      </div>
+      <div class="info-item">
+        <p class="info-label vertical">営業時間</p>
+        <p class="info-value">火〜金 10:00〜19:00 / 土 10:00〜18:00</p>
+      </div>
+      <div class="info-item">
+        <p class="info-label vertical">定休日</p>
+        <p class="info-value">日・月・祝日・年末年始</p>
+      </div>
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+.page-hero {
+  padding-top: var(--sp-xl);
+  padding-bottom: var(--sp-3xl);
+  padding-inline: var(--sp-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-md);
+  max-width: 1100px;
+  margin-inline: auto;
+}
+.page-title { font-size: var(--text-2xl); font-weight: 300; letter-spacing: .15em; }
+
+.section-pad { padding-block: var(--sp-3xl); }
+.bg-dark { background: var(--base-dark); }
+.divider-h { width: 3rem; height: 1px; background: var(--accent); margin-block: var(--sp-sm); }
+
+.contact-wrap {
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2xl);
+}
+
+.contact-line { display: flex; flex-direction: column; gap: var(--sp-md); }
+.contact-desc { font-size: var(--text-sm); line-height: 2.1; letter-spacing: .05em; color: var(--text-light); }
+
+.btn-line {
+  display: inline-flex;
+  align-items: center;
+  gap: .5em;
+  padding: .85em 2em;
+  background: #06C755;
+  color: var(--white);
+  border: none;
+  font-family: var(--font-serif);
+  font-size: var(--text-sm);
+  letter-spacing: .15em;
+  cursor: pointer;
+  transition: background var(--transition);
+  width: fit-content;
+}
+.btn-line:hover { background: #05a849; opacity: 1; }
+
+.contact-divider {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-lg);
+  color: var(--text-light);
+  font-size: var(--text-xs);
+  letter-spacing: .2em;
+}
+.contact-divider::before,
+.contact-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.contact-form-wrap { display: flex; flex-direction: column; gap: var(--sp-md); }
+
+.contact-form { display: flex; flex-direction: column; gap: var(--sp-lg); margin-top: var(--sp-md); }
+
+.form-group { display: flex; flex-direction: column; gap: var(--sp-xs); }
+
+.form-label {
+  font-size: var(--text-xs);
+  letter-spacing: .1em;
+  color: var(--text-light);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-xs);
+}
+.required {
+  font-size: .7em;
+  color: var(--white);
+  background: var(--accent);
+  padding: .1em .5em;
+  letter-spacing: .05em;
+}
+
+.form-input, .form-select, .form-textarea {
+  width: 100%;
+  padding: var(--sp-md);
+  font-family: var(--font-serif);
+  font-size: var(--text-sm);
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 0;
+  color: var(--text);
+  outline: none;
+  transition: border-color var(--transition);
+  appearance: none;
+  letter-spacing: .05em;
+}
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus { border-color: var(--accent); }
+.form-textarea { resize: vertical; line-height: 1.9; }
+
+.form-check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-sm);
+  font-size: var(--text-xs);
+  line-height: 1.8;
+  letter-spacing: .05em;
+  cursor: pointer;
+}
+.form-check input { margin-top: .2em; accent-color: var(--accent); flex-shrink: 0; }
+.form-check a { color: var(--accent); text-decoration: underline; }
+
+.form-submit { align-self: flex-start; }
+
+/* Info strip */
+.info-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-lg);
+}
+.info-item {
+  display: flex;
+  gap: var(--sp-md);
+  align-items: flex-start;
+  padding: var(--sp-lg);
+  border: 1px solid var(--border);
+  background: var(--base);
+}
+.info-label { font-size: var(--text-xs); color: var(--accent); letter-spacing: .1em; height: 2.5em; flex-shrink: 0; }
+.info-value { font-size: var(--text-sm); line-height: 1.9; letter-spacing: .05em; }
+.info-item a { color: var(--text); }
+.info-item a:hover { color: var(--accent); opacity: 1; }
+
+@media (max-width: 768px) {
+  .info-strip { grid-template-columns: 1fr; }
+  .form-submit { width: 100%; justify-content: center; }
+}
+</style>

@@ -1,0 +1,146 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+---
+
+<Layout title="アクセス" description="漢方舎はふり屋へのアクセス・営業時間・店舗情報。東京都杉並区久我山にあります。">
+
+  <Breadcrumb items={[{ label: 'ホーム', href: '/' }, { label: 'アクセス' }]} />
+
+  <div class="page-hero">
+    <p class="section-label">access</p>
+    <h1 class="page-title">アクセス</h1>
+  </div>
+
+  <section class="section-pad">
+    <div class="container access-grid">
+      <div class="map-wrap">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3241.4757317498506!2d139.5982!3d35.6897!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzXCsDQxJzIzLjAiTiAxMznCsDM1JzUzLjUiRQ!5e0!3m2!1sja!2sjp!4v1000000000000!5m2!1sja!2sjp"
+          width="100%" height="500" style="border:0;" allowfullscreen="" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade" title="漢方舎はふり屋 地図"
+        ></iframe>
+      </div>
+
+      <div class="info-wrap">
+        <h2 class="info-name">漢方舎はふり屋</h2>
+
+        <dl class="info-dl">
+          <div class="info-row">
+            <dt class="vertical">住所</dt>
+            <dd>
+              〒168-0082<br>
+              東京都杉並区久我山３－２４－９<br>
+              ガーデンプレイス久我山108
+            </dd>
+          </div>
+          <div class="info-row">
+            <dt class="vertical">電話</dt>
+            <dd><a href="tel:07083088588">070-8308-8588</a></dd>
+          </div>
+          <div class="info-row">
+            <dt class="vertical">営業時間</dt>
+            <dd>
+              火・水・木・金　10:00〜19:00<br>
+              土　　　　　　　10:00〜18:00
+            </dd>
+          </div>
+          <div class="info-row">
+            <dt class="vertical">定休日</dt>
+            <dd>日曜・月曜・祝日・年末年始</dd>
+          </div>
+          <div class="info-row">
+            <dt class="vertical">メール</dt>
+            <dd><a href="mailto:medi.hafuriya@gmail.com">medi.hafuriya@gmail.com</a></dd>
+          </div>
+        </dl>
+
+        <div class="access-note">
+          <p class="section-label">アクセス方法</p>
+          <p>京王井の頭線「久我山駅」より徒歩約〇分</p>
+          <p class="note-sub">※駐車場についてはお問い合わせください</p>
+        </div>
+
+        <a href="/contact" class="btn btn-accent">ご予約はこちら</a>
+      </div>
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+.page-hero {
+  padding-top: var(--sp-xl);
+  padding-bottom: var(--sp-3xl);
+  padding-inline: var(--sp-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-md);
+  max-width: 1100px;
+  margin-inline: auto;
+}
+.page-title { font-size: var(--text-2xl); font-weight: 300; letter-spacing: .15em; }
+
+.section-pad { padding-block: var(--sp-3xl); }
+
+.access-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-2xl);
+  align-items: start;
+}
+
+.map-wrap { }
+.map-wrap iframe { display: block; }
+
+.info-wrap { display: flex; flex-direction: column; gap: var(--sp-xl); }
+
+.info-name {
+  font-size: var(--text-lg);
+  font-weight: 500;
+  letter-spacing: .12em;
+  padding-bottom: var(--sp-md);
+  border-bottom: 1px solid var(--border);
+}
+
+.info-dl { display: flex; flex-direction: column; }
+
+.info-row {
+  display: flex;
+  gap: var(--sp-lg);
+  align-items: flex-start;
+  padding-block: var(--sp-md);
+  border-bottom: 1px solid var(--border);
+}
+
+.info-row dt {
+  font-size: var(--text-xs);
+  letter-spacing: .12em;
+  color: var(--accent);
+  height: 2.5em;
+  flex-shrink: 0;
+}
+
+.info-row dd {
+  font-size: var(--text-sm);
+  line-height: 2;
+  letter-spacing: .05em;
+}
+
+.info-row dd a { color: var(--text); }
+.info-row dd a:hover { color: var(--accent); opacity: 1; }
+
+.access-note {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-sm);
+  padding: var(--sp-lg);
+  background: var(--base-dark);
+}
+.access-note p { font-size: var(--text-sm); line-height: 1.9; letter-spacing: .05em; }
+.note-sub { font-size: var(--text-xs); color: var(--text-light); }
+
+@media (max-width: 768px) {
+  .access-grid { grid-template-columns: 1fr; }
+}
+</style>

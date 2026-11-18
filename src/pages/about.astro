@@ -1,0 +1,187 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+---
+
+<Layout title="はふり屋について" description="漢方舎はふり屋の想い・コンセプト・代表プロフィールをご紹介します。">
+
+  <Breadcrumb items={[{ label: 'ホーム', href: '/' }, { label: 'はふり屋について' }]} />
+
+  <div class="page-hero">
+    <p class="section-label">about</p>
+    <h1 class="page-title">はふり屋について</h1>
+  </div>
+
+  <!-- コンセプト -->
+  <section class="section-pad">
+    <div class="container content-grid">
+      <div class="placeholder-img side-img"></div>
+      <div class="text-body">
+        <p class="section-label">philosophy</p>
+        <div class="divider-h"></div>
+        <h2 class="section-title">私たちの考え方</h2>
+        <p>
+          「当店がお客様の不調を治します」という考え方ではありません。
+          体には本来、自分で整う力があります。その力を引き出すために、漢方や食事・生活習慣などを通して、皆さんがご自身の力で健康を取り戻せるようお手伝いをすることが、私たちの役割だと思っています。
+        </p>
+        <p>
+          ですので、「こうしなければいけません」と押し付けることはなく、生活スタイルや考え方・ご希望を伺いながら、無理なく続けられる方法を一緒に見つけていきたいと思っています。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- カウンセリングについて -->
+  <section class="section-pad bg-dark">
+    <div class="container content-grid reverse">
+      <div class="text-body">
+        <p class="section-label">counseling</p>
+        <div class="divider-h"></div>
+        <h2 class="section-title">カウンセリングで<br>大切にしていること</h2>
+        <p>
+          体調だけでなく、お食事・睡眠・お仕事・ストレス・便や生理の状態など、一見関係ないように思えることまで細かくお伺いしています。病院ではなかなか話す機会がないような、生活習慣や休日の過ごし方なども含めてお聞きします。
+        </p>
+        <p>
+          一見不思議に思われる内容もあるかもしれませんが、その一つひとつが今のお体を理解するための大切なヒントになります。まずはしっかりお話を伺って、お一人おひとりの生活や考え方・ご希望を尊重しながら、一緒に改善方法を考えていきます。
+        </p>
+      </div>
+      <div class="placeholder-img side-img"></div>
+    </div>
+  </section>
+
+  <!-- 星読みについて -->
+  <section class="section-pad">
+    <div class="container narrow-body">
+      <p class="section-label">original approach</p>
+      <div class="divider-h"></div>
+      <h2 class="section-title">星読みという視点</h2>
+      <p>
+        必要に応じて東洋医学の知識と併せて、生まれた時の星の配置を解析した「星読み」を活用した当店独自のアプローチで、よりその方の変容を後押しできるようサポートいたします。
+      </p>
+      <p>
+        星読みについての詳しい考え方や気づきは、noteにて発信しています。
+      </p>
+      <a href="https://note.com/hafuriya" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+        noteを読む
+      </a>
+    </div>
+  </section>
+
+  <!-- 代表プロフィール -->
+  <section class="section-pad bg-dark">
+    <div class="container content-grid">
+      <div class="placeholder-img side-img profile-img-shape"></div>
+      <div class="text-body">
+        <p class="section-label">profile</p>
+        <div class="divider-h"></div>
+        <h2 class="section-title">代表 太田正芳</h2>
+        <p>
+          東京都杉並区久我山にて「漢方舎はふり屋」を営んでいます。店舗のコンセプトは「神社」。訪れた方が静かに自分と向き合えるような空間づくりを大切にしています。
+        </p>
+        <p>
+          漢方薬の販売にとどまらず、東洋医学の視点から食養生・生活習慣のアドバイスを行い、お客様一人ひとりが自らの力で健康を回復できるよう、伴走型のサポートを行っています。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 店舗管理者プロフィール -->
+  <section class="section-pad">
+    <div class="container content-grid reverse">
+      <div class="text-body">
+        <p class="section-label">staff</p>
+        <div class="divider-h"></div>
+        <h2 class="section-title">店舗管理者 太田さとみ</h2>
+        <p>
+          「なぜ今その不調が起きているのか」を一緒に探していくことを大切にしています。体調だけでなく、食事・睡眠・ストレスなど生活全体を丁寧にお伺いしながら、東洋医学の知識と「星詠み」を活用した独自のサポートで、あなたが自分の力で健康を取り戻せるようお手伝いします。
+        </p>
+        <div class="sns-links">
+          <a href="https://www.instagram.com/kampo_hafuriya/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://note.com/hafuriya" target="_blank" rel="noopener noreferrer">note</a>
+          <a href="https://www.youtube.com/@kanpo_hafuriya" target="_blank" rel="noopener noreferrer">YouTube</a>
+        </div>
+      </div>
+      <div class="placeholder-img side-img profile-img-shape"></div>
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+.page-hero {
+  padding-top: var(--sp-xl);
+  padding-bottom: var(--sp-3xl);
+  padding-inline: var(--sp-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-md);
+  max-width: 1100px;
+  margin-inline: auto;
+}
+.page-title { font-size: var(--text-2xl); font-weight: 300; letter-spacing: .15em; }
+
+.section-pad { padding-block: var(--sp-3xl); }
+.bg-dark { background: var(--base-dark); }
+
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-2xl);
+  align-items: center;
+}
+.content-grid.reverse .text-body { order: 1; }
+.content-grid.reverse .placeholder-img { order: 2; }
+
+.side-img { aspect-ratio: 4 / 5; }
+.profile-img-shape { aspect-ratio: 3 / 4; }
+
+.text-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-md);
+}
+.text-body p { line-height: 2.1; letter-spacing: .05em; }
+
+.divider-h { width: 3rem; height: 1px; background: var(--accent); margin-block: var(--sp-sm); }
+
+.narrow-body {
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-md);
+}
+.narrow-body p { line-height: 2.1; letter-spacing: .05em; }
+
+.placeholder-img {
+  width: 100%;
+  background: linear-gradient(135deg, #2C3B35 0%, #1E2420 100%);
+  position: relative;
+  overflow: hidden;
+}
+.placeholder-img::after {
+  content: '写真準備中';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,.2);
+  font-size: var(--text-sm);
+  letter-spacing: .2em;
+}
+
+.sns-links {
+  display: flex;
+  gap: var(--sp-md);
+  flex-wrap: wrap;
+  padding-top: var(--sp-sm);
+  border-top: 1px solid var(--border);
+}
+.sns-links a { font-size: var(--text-sm); letter-spacing: .08em; color: var(--accent); }
+
+@media (max-width: 768px) {
+  .content-grid { grid-template-columns: 1fr; }
+  .content-grid.reverse .text-body,
+  .content-grid.reverse .placeholder-img { order: 0; }
+}
+</style>

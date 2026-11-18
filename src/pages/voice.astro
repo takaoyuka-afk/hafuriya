@@ -1,0 +1,374 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+
+type Voice = {
+  age: string;
+  gender: '女性' | '男性';
+  symptoms: string;
+  headline: string;
+  body: string;
+};
+
+const categories: { id: string; label: string; voices: Voice[] }[] = [
+  {
+    id: 'hormone',
+    label: '更年期・ホルモンバランスのお悩み',
+    voices: [
+      {
+        age: '40代', gender: '女性',
+        symptoms: '更年期・疲れやすい・メンタル低下・不安',
+        headline: '毎回、ナイス処方です',
+        body: 'ゆるい日系企業から外資系コンサル会社に転職し、更年期で若い人に混じってハードな仕事についていくのは、根性だけでは難しいものがありました。産婦人科で「問題なし」と言われ、なす術がない時に、はふり屋の太田さんのナイス処方に何度救われたことか。同世代の働く全ての女性に心からおすすめしたいです。転職したくても、40代半ばで体力の不安が拭えませんでした。漢方のおかげで身体に自信が持てるようになり、いい流れで転職に成功。転職後も疲れすぎることなく、新しい会社に順調に慣れています。クヨクヨする頻度も減り、週末には遊びに行く元気もあります。最初に通った3月と比べて、だいぶ幸福度が増しました。半信半疑でしたが、信じて飲み続けてよかったです。',
+      },
+      {
+        age: '50代', gender: '女性',
+        symptoms: 'ホットフラッシュ・多汗',
+        headline: '道標ができた感じがしました',
+        body: '10年くらい前から夏の体調不良が続いていて、去年の猛暑では炎天下を少し歩くのも苦しい状況に。漢方で良くなればと思い相談しました。初回は丁寧な聞き取りのあと、体質に合う漢方を処方してくれました。希望した星詠みもとても良くて、自分の特性や苦手なこと、何かを始めると良い時期、向いている仕事まで分かり、道標ができた感じがしました。漢方と星詠み、どちらもとてもためになります。',
+      },
+      {
+        age: '50代', gender: '女性',
+        symptoms: 'ホットフラッシュ',
+        headline: '今ではほとんど症状がなく楽になりました',
+        body: 'ホットフラッシュの症状で伺いました。多角的に体調について質問していただき、丁寧に対応してくださったおかげで、自分の身体の不具合に気づくことができました。的確に漢方を選んでいただき、飲み始めて3ヶ月が経ちましたが、今ではほとんど症状がなく楽になりました。ありがとうございました。',
+      },
+      {
+        age: '50代', gender: '女性',
+        symptoms: '火照り・イライラ',
+        headline: '食事・生活習慣を見直す良い機会にもなります',
+        body: '夕方になると火照りを感じたり、イライラすることが増えたので相談に伺いました。まだ数ヶ月ですが、火照りはなくなりました。食事や生活習慣を見直す良い機会にもなりますので、おすすめします。',
+      },
+    ],
+  },
+  {
+    id: 'fatigue',
+    label: '疲れ・メンタル・睡眠のお悩み',
+    voices: [
+      {
+        age: '40代', gender: '女性',
+        symptoms: '疲れ・メンタル不調',
+        headline: '週末も寝てばかりだった私が、いつのまにか楽に',
+        body: '年齢が上がるにつれて体調がイマイチな日が増え、週末も寝てばかりの日が多くなっていました。友人の勧めから漢方に出会い、創業時からお世話になっています。太田さんは丁寧に話を聞いてくださるので、安心して話ができます。辛い症状が出てきそうな時に飲んでおくと、いつのまにか楽になっていて、本当に助かっています。',
+      },
+      {
+        age: '40代', gender: '女性',
+        symptoms: '疲れが取れない',
+        headline: '朝起きるのが楽になりました',
+        body: '40代になり、とにかく体の疲れが取れない日々が辛くて相談しました。初回にしっかり話を聞いてもらい、おすすめの漢方を飲み始めて数ヶ月。朝起きるのが楽になり、去年の夏よりも明らかに体のしんどさが軽減されたと感じています。店主の太田さんはお話ししやすく、食生活のアドバイスも役立っています。漢方は決して安いものではありませんが、私には合っていたので、これからも続けようと思います！',
+      },
+      {
+        age: '40代', gender: '女性',
+        symptoms: 'メンタル低下',
+        headline: '心も体も前向きになれる、大切な場所です',
+        body: '10年以上お世話になっている、とても信頼できるお店です。体調のことはもちろん、悩み事があるタイミングで伺うと、星の動きも交えながら親身にカウンセリングをしていただけます。長年通っているからこそ、私の変化を客観的に見てアドバイスしてくださり、自分の成長に自信を持てるようになりました。',
+      },
+      {
+        age: '30代', gender: '男性',
+        symptoms: '不眠・だるさ・メンタル',
+        headline: '心と身体が繋がっている、というのをすごく実感しました',
+        body: 'はっきりとした症状はないのに、生活に影響が出るほどのだるさや睡眠の質の悪さがあって通い始めました。マニュアル通りに処方するだけではなく、じっくり落ち着いて様々な角度から話を聞いてくださり、ただの雑談のようなところからも見えにくい症状を見つけて、深い根本の部分までアプローチしていただけます。カウンセリングに近いアプローチもあり、心と身体が繋がっていることを実感しました。東洋医学は根本から治すものと言いますが、本当の意味でそこにアプローチしてくれる場所だと思います。',
+      },
+      {
+        age: '50代', gender: '女性',
+        symptoms: '眠りの浅さ・気分の落ち込み',
+        headline: '初回カウンセリングの時間だけで、随分気分が落ち着きました',
+        body: '数ヶ月間、眠りが浅かったり気分が落ち込んだりが続き、病院の長い診察待ちも耐えられない時に、知り合いの勧めで伺いました。初回カウンセリングに2時間弱もかけて、症状だけでなく普段の生活や体調まで細かく聞いてくださり、その時間があるだけで随分気分が落ち着きました。漢方を飲むうちに当初の悩みは気づけば解消し、半年経って自分のバランスが整ってきているのが分かります。',
+      },
+      {
+        age: '60代', gender: '女性',
+        symptoms: '疲れ・不眠',
+        headline: '夕方まで動けるようになり、夜は程よい疲れで眠れるように',
+        body: '午前中に用事で動くと、午後にはぐったりして疲れが取れませんでした。はふり屋さんですすめられた六味丸を飲み始めて続けているうちに、夕方まで動けるようになり、夜は程よい疲れで眠りにつけるようになりました。いろいろ相談にのってくださってありがとうございます。',
+      },
+    ],
+  },
+  {
+    id: 'skin',
+    label: '皮膚・胃腸・体質のお悩み',
+    voices: [
+      {
+        age: '50代', gender: '女性',
+        symptoms: '胃の不調・便秘・皮膚の乾燥',
+        headline: '自分の身体が内側から変化していく喜びを感じました',
+        body: '一年ほど前から胃の調子が悪く、便秘気味な一方で下す状態を繰り返していました。唇や耳の後ろ、手首の乾燥も続き、皮膚科の外用薬だけでは完治せず、初めて相談しました。検脈や舌診なども交えて体質を見極め、今の状態に合った漢方と食事・睡眠のアドバイスを詳しく教えてくださいました。服薬と生活の見直しで体調はかなり良くなり、特に便秘が改善したのには驚きました。自分の体質を知り、バランスを整えていくことの大切さに気づきました。',
+      },
+      {
+        age: '50代', gender: '女性',
+        symptoms: '便秘・夏バテ・頻尿・胃の不調・皮膚のかゆみ',
+        headline: '薬局なのに、まるでカフェみたいな癒し空間！',
+        body: '初めて伺った時から親切に丁寧に話を聞いてくださり、安心して相談できました。「どこにどう効くのか」「どんな効果があるのか」をわかりやすく説明してくださるので、納得して漢方を続けられます。家族のことも含めて相談していますが、症状が楽になり、体調が整ってきているのを実感しています。お店の雰囲気もあたたかく、居心地が良くてホッとします。ここが近くにあって本当に良かったと感じています。',
+      },
+      {
+        age: '50代', gender: '女性',
+        symptoms: '全身の強いかゆみ',
+        headline: '皮膚科に行かなくて本当に良かった',
+        body: '2025年始めに、両腕・両足全体に酷いかゆみが始まり、全く良くなる気配がありませんでした。皮膚科に行くしかないかと諦めていたところ、視界に「漢方薬局」が！ここだ！とピンと来て受診を開始しました。今は8月。真っ赤に腫れてものすごくかゆかった両腕はほぼ全快、足も一部を残してほぼ全快です。自然のもので出来ている漢方で、本当に良かったです。',
+      },
+      {
+        age: '40代', gender: '男性',
+        symptoms: '手荒れ',
+        headline: '何年も良くならなかったしつこい手荒れがかなり改善',
+        body: '皮膚科で何年も良くならなかったしつこい手荒れが、薦めていただいた漢方薬でかなり改善してきました。これからもお世話になります！',
+      },
+      {
+        age: '50代', gender: '女性',
+        symptoms: '肌のくすみ・小じわ',
+        headline: '鏡を見るのが楽しみになりました',
+        body: '漢方のお店は堅苦しいとよく聞きますが、はふり屋の太田さんはとても親しみやすく、話をしっかり聞いた上で、その人に合ったものを丁寧に説明して提案してくださいます。おすすめしていただいた化粧品を使い続けるうちに、肌がしっとり落ち着き、小じわも前より気にならなくなりました。くすみも減って、顔全体が明るく艶が出てきたように感じます。商品も人柄も信頼できる、また買いに行きたくなるお店です。',
+      },
+    ],
+  },
+  {
+    id: 'pain',
+    label: '痛み・むくみ・その他のお悩み',
+    voices: [
+      {
+        age: '60代', gender: '女性',
+        symptoms: '坐骨神経痛',
+        headline: '数ヶ月かけて、元気に歩ける日を迎えることができました',
+        body: '昨年7月のある朝、左足に激痛が走り、以降は痛みと痺れで毎日痛み止めを使う日々に。整骨院に週1〜2日通っても一向に引く気配がなく、ドラッグストアで漢方の痛み止めを尋ねたことをきっかけに、こちらを紹介していただきました。痛み方から体質、食事、生活習慣まで、痛みの原因を探りながら丁寧に説明していただき、数ヶ月かけて元気に歩ける日を迎えられました。',
+      },
+      {
+        age: '40代', gender: '女性',
+        symptoms: 'むくみ',
+        headline: '5ヵ月経った今、自分でも驚くほど症状が改善しました',
+        body: 'ここ数年むくみが酷くなり、病院へ行っても原因が分からず悩んでいた時に、はふり屋さんを見つけて伺いました。毎回丁寧に聞き取りをしてくださり、生活面もきめ細かく指導してくださいます。太田さんの「治ってほしい！」という気持ちが伝わってきて、とても頼もしく感じます。5ヵ月経った現在、自分でも驚くほど症状が改善し、体調も整ったように感じています。漢方薬局は敷居が高いな…と感じている方にもおすすめしたいお店です。',
+      },
+      {
+        age: '50代', gender: '女性',
+        symptoms: '夜間尿',
+        headline: '予約もLINEですぐ返信があって安心です',
+        body: '夜間尿で睡眠が確保しづらい時に相談したところ、しっかり聞き取りをしてくださり、説明も丁寧で、知識も豊富。処方された漢方も効いてくれて、助けてもらいました。予約もLINEですぐ返信があって安心です。Instagramの店長発信も、愛らしくて知識満載で助かっています。',
+      },
+      {
+        age: '50代', gender: '女性',
+        symptoms: '突発性難聴後の耳鳴り',
+        headline: '年齢的に出始めていた不調にも改善を感じています',
+        body: '突発性難聴後の耳鳴りや耳の不調で相談し、漢方を処方していただきました。飲み続けることで、症状の軽減以外にも、年齢的に出始めていた身体の不調に改善が感じられています。',
+      },
+      {
+        age: '40代', gender: '女性',
+        symptoms: '産後高血圧・めまい・かぜのひき始め',
+        headline: '何年も経った今も、漢方のおかげで病院にはお世話になっていません',
+        body: '産後高血圧となり、病院で処方される薬を飲み続けるか悩んでいた時に、はふり屋さんで漢方を処方していただきました。それから何年も経ちましたが、血圧の値は安定していると思います。季節の変わり目に起こるめまいや、風邪のひき始めに効く漢方も処方してもらっています。生活習慣のアドバイスもしてくださるのでとても助かっています。',
+      },
+    ],
+  },
+  {
+    id: 'ninkatsu',
+    label: '妊活のお悩み',
+    voices: [
+      {
+        age: '40代', gender: '女性',
+        symptoms: '不妊',
+        headline: '46歳で授かることができました',
+        body: '数年続けたクリニックでの不妊治療に行き詰まり、仕事のストレスで心身も疲れていたコロナ禍の頃、からだを見つめ直すことからやり直そうとお世話になり始めました。毎回身体の調子を細かくヒアリングしてくださり、私に合ったものを提案してもらえました。太田先生とお話しすること自体がとても楽しく、良いリフレッシュにもなりました。その後は妊活最優先の生活に切り替え、休職して漢方と食生活の見直し、ジムでの身体ケアをしながらクリニックへの通院を続け、昨年、最後と決めていた治療が成功し、46歳で授かることができました。今は間もなく4ヶ月になる我が子のお世話に追われながら、幸せを噛み締めています。これからもお世話になりたいです。',
+      },
+    ],
+  },
+  {
+    id: 'hoshiyomi',
+    label: '星詠みセッション',
+    voices: [
+      {
+        age: '50代', gender: '女性',
+        symptoms: '星詠み',
+        headline: '特別な悩みがなくても、星からのメッセージは新たな発見がいっぱいです',
+        body: '星詠みを申し込みました。こんなに丁寧に解説していただけるとは思っていなかったので、まず満足度がとても高いです。ホロスコープを細かく紐解いていただくことで、今の仕事やこれまでのキャリアも含めて、ここに辿り着いたんだと納得しました。わかりやすい言葉で私の資質を言語化していただき、あっという間の楽しい時間でした。セッション後にはレポートを送っていただき、何度も読み返して楽しもうと思います。先生のお人柄が溢れるセッションで大満足です。',
+      },
+      {
+        age: '40代', gender: '女性',
+        symptoms: '星詠み',
+        headline: '人生の味方になる！星詠み',
+        body: 'オンラインでのセッション。はじめは緊張してしまいましたが、おおたさんの話しやすいお人柄のおかげで、すぐに打ち解けてお話ができました。星の配置から、自分の本質、気をつける身体の部位、仕事や生き方まで、詳しく詠みといてくださいます。本当の自分が分からない、仕事が不安、どんな強みがあるのか知りたい、という方にぜひおすすめです。セッション後のレポートも、あとで読み返せるのもありがたいです。',
+      },
+    ],
+  },
+];
+---
+
+<Layout title="お客様の声" description="漢方舎はふり屋をご利用いただいたお客様の声をご紹介します。">
+
+  <Breadcrumb items={[{ label: 'ホーム', href: '/' }, { label: 'お客様の声' }]} />
+
+  <div class="page-hero">
+    <p class="section-label">voice</p>
+    <h1 class="page-title">お客様の声</h1>
+  </div>
+
+  <nav class="category-nav" aria-label="カテゴリへジャンプ">
+    <div class="container">
+      <ul class="category-nav-list">
+        {categories.map(cat => (
+          <li><a href={`#${cat.id}`} class="category-nav-link">{cat.label}</a></li>
+        ))}
+      </ul>
+    </div>
+  </nav>
+
+  {categories.map((cat, i) => (
+    <section id={cat.id} class={`category-section section-pad ${i % 2 === 0 ? 'bg-dark' : ''}`}>
+      <div class="container">
+        <div class="category-head">
+          <div class="divider"></div>
+          <h2 class="category-title">{cat.label}</h2>
+        </div>
+        <div class="voice-grid">
+          {cat.voices.map(v => (
+            <article class="voice-card">
+              <div class="voice-card-top">
+                <div class="voice-avatar" aria-hidden="true">
+                  {v.gender === '男性' ? (
+                    <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="40" cy="40" r="40" fill="#ddeeed"/>
+                      <circle cx="40" cy="27" r="13" fill="#20b2aa" opacity="0.55"/>
+                      <path d="M11 76 C11 52 24 46 40 46 C56 46 69 52 69 76" fill="#20b2aa" opacity="0.4"/>
+                    </svg>
+                  ) : (
+                    <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="40" cy="40" r="40" fill="#e8f5f4"/>
+                      <circle cx="40" cy="27" r="12" fill="#20b2aa" opacity="0.5"/>
+                      <path d="M15 76 C15 54 26 46 40 46 C54 46 65 54 65 76" fill="#20b2aa" opacity="0.35"/>
+                    </svg>
+                  )}
+                </div>
+                <div class="voice-meta">
+                  <p class="voice-person">{v.age}・{v.gender}</p>
+                  <p class="voice-symptom">{v.symptoms}</p>
+                </div>
+              </div>
+              <p class="voice-headline">「{v.headline}」</p>
+              <p class="voice-body">{v.body}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="section-pad bg-dark">
+    <div class="container cta-center">
+      <p class="section-label">contact</p>
+      <div class="divider"></div>
+      <p>あなたのお悩みも、一緒に探っていきましょう。</p>
+      <a href="/contact" class="btn btn-accent">ご予約はこちら</a>
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+.page-hero {
+  padding-top: var(--sp-xl);
+  padding-bottom: var(--sp-3xl);
+  padding-inline: var(--sp-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-md);
+  max-width: 1100px;
+  margin-inline: auto;
+}
+.page-title { font-size: var(--text-2xl); font-weight: 300; letter-spacing: .15em; }
+
+/* ─── Category nav ─── */
+.category-nav {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding-block: var(--sp-md);
+}
+.category-nav-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-sm) var(--sp-lg);
+  max-width: 780px;
+  margin-inline: auto;
+  text-align: center;
+}
+.category-nav-link {
+  font-size: var(--text-xs);
+  letter-spacing: .1em;
+  color: var(--text-light);
+  transition: color var(--transition);
+  white-space: nowrap;
+}
+.category-nav-link:hover { color: var(--accent); opacity: 1; }
+
+/* ─── Sections ─── */
+.section-pad { padding-block: var(--sp-3xl); }
+.bg-dark { background: var(--base-dark); }
+
+/* ─── Category head ─── */
+.category-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-md);
+  margin-bottom: var(--sp-2xl);
+}
+.category-title {
+  font-size: var(--text-lg);
+  font-weight: 300;
+  letter-spacing: .12em;
+}
+
+/* ─── Voice grid ─── */
+.voice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--sp-lg);
+}
+
+/* ─── Voice card ─── */
+.voice-card {
+  background: var(--base);
+  padding: var(--sp-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-md);
+}
+
+.voice-card-top {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-md);
+}
+
+.voice-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.voice-avatar svg { display: block; width: 100%; height: 100%; }
+
+.voice-meta { display: flex; flex-direction: column; gap: 4px; }
+.voice-person { font-size: var(--text-xs); color: var(--accent); letter-spacing: .12em; }
+.voice-symptom { font-size: var(--text-xs); color: var(--text-light); letter-spacing: .05em; line-height: 1.6; }
+
+.voice-headline {
+  font-size: var(--text-md);
+  font-weight: 500;
+  letter-spacing: .05em;
+  line-height: 1.8;
+  border-left: 2px solid var(--accent);
+  padding-left: var(--sp-md);
+}
+.voice-body {
+  font-size: var(--text-sm);
+  line-height: 2.1;
+  color: var(--text-light);
+  letter-spacing: .05em;
+}
+
+/* ─── CTA center ─── */
+.cta-center { display: flex; flex-direction: column; align-items: center; gap: var(--sp-md); text-align: center; }
+.cta-center p { font-size: var(--text-md); line-height: 2; }
+
+/* ─── Responsive ─── */
+@media (max-width: 768px) {
+  .voice-grid { grid-template-columns: 1fr; }
+  .category-nav-list { grid-template-columns: repeat(2, 1fr); }
+}
+</style>

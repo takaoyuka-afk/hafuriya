@@ -1,0 +1,149 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+
+const faqs = [
+  {
+    q: '漢方って何ですか？',
+    a: '漢方とは、中国から伝わり日本で独自に発展した伝統医学です。植物・動物・鉱物などを組み合わせた生薬を用い、体全体のバランスを整えることで不調の根本からのアプローチを目指します。',
+  },
+  {
+    q: '病院や薬局と何が違うんですか？',
+    a: '病院では症状に対して薬を処方することが多いですが、漢方カウンセリングでは「なぜその不調が起きているのか」という根本原因を一緒に探ります。食事・睡眠・ストレスなど生活全体を見ながら、体質に合った提案をします。',
+  },
+  {
+    q: '初めてでも大丈夫ですか？',
+    a: 'もちろんです。漢方が初めての方、何から相談すればいいかわからない方も大歓迎です。まず丁寧にお話を伺うところから始めますので、お気軽にどうぞ。',
+  },
+  {
+    q: '予約なしでも来店できますか？',
+    a: 'カウンセリングはご予約制となっております。お時間をしっかり確保してお待ちしておりますので、事前のご予約をお願いしております。',
+  },
+  {
+    q: '漢方薬は保険適用になりますか？',
+    a: '当店は保険診療ではなく自費での相談・販売となります。一部の漢方薬は医療機関で保険適用されますが、当店では体質に合わせた個別のご提案を行っています。',
+  },
+  {
+    q: '漢方薬代はどのくらいかかりますか？',
+    a: '漢方薬の価格は、種類や服用量によって異なります。当店では、エキス顆粒は1包からご購入いただけます。お身体の状態やご相談内容に応じて必要な日数分をご案内しておりますので、初めての方もお気軽にご相談ください。ご予算やご希望も伺いながら、ご案内いたします。',
+  },
+  {
+    q: 'オンラインでの相談はできますか？',
+    a: '現在は、ご来店でのカウンセリングを基本としておりますが、遠方にお住まいの方やご来店が難しい方にはZoomでのご相談も承っております。オンライン相談をご希望の方は、まずは公式LINEよりお気軽にお問い合わせください。',
+  },
+  {
+    q: '相談の際に、何か持っていくものはありますか？',
+    a: 'お薬手帳、健康診断の結果など、現在服用している薬やサプリメントもわかるものがあればご持参ください。',
+  },
+  {
+    q: '効果が出るまでどのくらいかかりますか？',
+    a: '体質や不調の種類・期間によって個人差があります。一般的に慢性的な不調は長期的な取り組みが必要ですが、早い方では数週間で変化を感じる方もいらっしゃいます。継続的なフォローを通じて一緒に見ていきます。',
+  },
+  {
+    q: '子どもや男性も相談できますか？',
+    a: 'はい、もちろんです。年齢・性別を問わずご相談いただけます。お子様の場合は保護者の方もご一緒にお越しください。',
+  },
+];
+---
+
+<Layout title="よくある質問" description="漢方舎はふり屋へのよくある質問をまとめています。">
+
+  <Breadcrumb items={[{ label: 'ホーム', href: '/' }, { label: 'よくある質問' }]} />
+
+  <div class="page-hero">
+    <p class="section-label">faq</p>
+    <h1 class="page-title">よくある質問</h1>
+  </div>
+
+  <section class="section-pad">
+    <div class="container faq-wrap">
+      {faqs.map(({ q, a }, i) => (
+        <details class="faq-item">
+          <summary class="faq-q">
+            <span class="faq-num">{String(i + 1).padStart(2, '0')}</span>
+            <span class="faq-q-text">{q}</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-a">
+            <p>{a}</p>
+          </div>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-pad bg-dark">
+    <div class="container cta-center">
+      <p class="section-label">contact</p>
+      <div class="divider"></div>
+      <p>解決しないご質問は、お気軽にお問い合わせください。</p>
+      <a href="/contact" class="btn btn-accent">お問い合わせはこちら</a>
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+.page-hero {
+  padding-top: var(--sp-xl);
+  padding-bottom: var(--sp-3xl);
+  padding-inline: var(--sp-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-md);
+  max-width: 1100px;
+  margin-inline: auto;
+}
+.page-title { font-size: var(--text-2xl); font-weight: 300; letter-spacing: .15em; }
+
+.section-pad { padding-block: var(--sp-3xl); }
+.bg-dark { background: var(--base-dark); }
+
+.faq-wrap { max-width: 780px; display: flex; flex-direction: column; }
+
+.faq-item { border-bottom: 1px solid var(--border); }
+.faq-item:first-child { border-top: 1px solid var(--border); }
+
+.faq-q {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-md);
+  padding-block: var(--sp-lg);
+  cursor: pointer;
+  list-style: none;
+  font-size: var(--text-md);
+  letter-spacing: .05em;
+  line-height: 1.8;
+}
+.faq-q::-webkit-details-marker { display: none; }
+
+.faq-num { font-size: var(--text-xs); color: var(--accent); letter-spacing: .1em; flex-shrink: 0; }
+.faq-q-text { flex: 1; }
+.faq-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  position: relative;
+}
+.faq-icon::before,
+.faq-icon::after {
+  content: '';
+  position: absolute;
+  background: var(--accent);
+  transition: transform var(--transition), opacity var(--transition);
+}
+.faq-icon::before { top: 50%; left: 0; right: 0; height: 1px; transform: translateY(-50%); }
+.faq-icon::after  { left: 50%; top: 0; bottom: 0; width: 1px; transform: translateX(-50%); }
+
+details[open] .faq-icon::after { transform: translateX(-50%) rotate(90deg); opacity: 0; }
+
+.faq-a {
+  padding: 0 var(--sp-lg) var(--sp-xl);
+  padding-left: calc(var(--sp-md) + 1.5em + var(--sp-md));
+}
+.faq-a p { font-size: var(--text-sm); line-height: 2.1; color: var(--text-light); letter-spacing: .05em; }
+
+.cta-center { display: flex; flex-direction: column; align-items: center; gap: var(--sp-md); text-align: center; }
+.cta-center p { font-size: var(--text-md); line-height: 2; }
+
+</style>

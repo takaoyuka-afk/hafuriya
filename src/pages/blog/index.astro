@@ -1,0 +1,144 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+
+// microCMS連携後にここでAPIフェッチを行う
+// import { getBlogs } from '../../lib/microcms';
+// const blogs = await getBlogs();
+
+const placeholderPosts = [
+  { title: '秋の体調不良に漢方を活用する方法', date: '2025-10-01', category: '季節の養生' },
+  { title: '疲れが抜けない方へ：東洋医学的な視点から考える気虚', date: '2025-09-20', category: '体質のはなし' },
+  { title: '食養生のはじめ方｜毎日の食事で体質改善', date: '2025-09-10', category: '食養生' },
+];
+---
+
+<Layout title="ブログ" description="漢方舎はふり屋のブログ。季節の養生法・食養生・東洋医学コラムを発信しています。">
+
+  <Breadcrumb items={[{ label: 'ホーム', href: '/' }, { label: 'ブログ' }]} />
+
+  <div class="page-hero">
+    <p class="section-label">blog</p>
+    <h1 class="page-title">ブログ</h1>
+    <p class="page-desc">季節の養生法・食養生・東洋医学についてのコラムを発信しています。</p>
+  </div>
+
+  <section class="section-pad">
+    <div class="container">
+      <div class="blog-grid">
+        {placeholderPosts.map(({ title, date, category }) => (
+          <article class="blog-card">
+            <div class="blog-card-img placeholder-img"></div>
+            <div class="blog-card-body">
+              <div class="blog-card-meta">
+                <span class="blog-category">{category}</span>
+                <time class="blog-date">{date}</time>
+              </div>
+              <h2 class="blog-card-title">{title}</h2>
+              <span class="blog-read-more">続きを読む</span>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="microcms-note">
+        <p>※ microCMS連携後、実際の記事が表示されます。</p>
+      </div>
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+.page-hero {
+  padding-top: var(--sp-xl);
+  padding-bottom: var(--sp-3xl);
+  padding-inline: var(--sp-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-md);
+  max-width: 1100px;
+  margin-inline: auto;
+}
+.page-title { font-size: var(--text-2xl); font-weight: 300; letter-spacing: .15em; }
+.page-desc { font-size: var(--text-sm); color: var(--text-light); letter-spacing: .08em; }
+
+.section-pad { padding-block: var(--sp-3xl); }
+
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-xl);
+}
+
+.blog-card { display: flex; flex-direction: column; cursor: pointer; }
+.blog-card:hover .blog-card-title { color: var(--accent); }
+
+.blog-card-img {
+  aspect-ratio: 4 / 3;
+  margin-bottom: var(--sp-md);
+}
+
+.placeholder-img {
+  background: linear-gradient(135deg, #2C3B35 0%, #1E2420 100%);
+  position: relative;
+  overflow: hidden;
+}
+.placeholder-img::after {
+  content: '写真準備中';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,.2);
+  font-size: var(--text-xs);
+  letter-spacing: .2em;
+}
+
+.blog-card-body { display: flex; flex-direction: column; gap: var(--sp-sm); flex: 1; }
+
+.blog-card-meta { display: flex; gap: var(--sp-sm); align-items: center; }
+.blog-category {
+  font-size: var(--text-xs);
+  letter-spacing: .1em;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  padding: .2em .7em;
+}
+.blog-date { font-size: var(--text-xs); color: var(--text-light); letter-spacing: .08em; }
+
+.blog-card-title {
+  font-size: var(--text-md);
+  font-weight: 400;
+  letter-spacing: .05em;
+  line-height: 1.8;
+  transition: color var(--transition);
+}
+
+.blog-read-more {
+  font-size: var(--text-xs);
+  letter-spacing: .1em;
+  color: var(--text-light);
+  margin-top: auto;
+  padding-top: var(--sp-sm);
+  border-top: 1px solid var(--border);
+}
+
+.microcms-note {
+  margin-top: var(--sp-2xl);
+  padding: var(--sp-md) var(--sp-lg);
+  border: 1px solid var(--border);
+  font-size: var(--text-xs);
+  color: var(--text-light);
+  letter-spacing: .08em;
+}
+
+@media (max-width: 900px) {
+  .blog-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  .blog-grid { grid-template-columns: 1fr; }
+
+}
+</style>
