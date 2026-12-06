@@ -7,28 +7,37 @@ import Layout from '../layouts/Layout.astro';
   <!-- ① Hero -->
   <section class="hero">
 
-    <div class="hero-band-top"></div>
+    <!-- 写真スライドショー（全画面） -->
+    <div class="hero-slideshow" aria-label="メインビジュアル">
+      <div class="hero-slides">
+        <div class="hero-slide slide-1" aria-hidden="true">
+          <span class="slide-placeholder-label">写真①</span>
+        </div>
+        <div class="hero-slide slide-2" aria-hidden="true">
+          <span class="slide-placeholder-label">写真②</span>
+        </div>
+        <div class="hero-slide slide-3" aria-hidden="true">
+          <span class="slide-placeholder-label">写真③</span>
+        </div>
+      </div>
 
-    <div class="hero-stage">
-      <!-- ロゴ列 -->
-      <div class="hero-logo-col">
+      <!-- テキストオーバーレイ -->
+      <div class="hero-overlay">
         <img src="/mark.png" alt="" class="hero-emblem" aria-hidden="true" />
+        <div class="hero-copy">
+          <p class="hero-sub-copy">手がかりは、<br>あなたの中に。</p>
+          <h1 class="hero-headline">なぜ今、<br>その不調が<br>おきているのか。</h1>
+        </div>
       </div>
 
-      <!-- テキストエリア -->
-      <div class="hero-card">
-        <p class="hero-sub-copy vertical">手がかりは、あなたの中に。</p>
-        <h1 class="hero-headline">
-          なぜ今、<br>その不調が<br>おきているのか。
-        </h1>
-      </div>
-
-      <div class="hero-scroll">
-        <span class="vertical">scroll</span>
-        <div class="scroll-line"></div>
+      <div class="slide-dots" aria-hidden="true">
+        <button class="slide-dot is-active" data-index="0"></button>
+        <button class="slide-dot" data-index="1"></button>
+        <button class="slide-dot" data-index="2"></button>
       </div>
     </div>
 
+    <!-- ティールバンド -->
     <div class="hero-band-bottom">
       <a href="/contact" class="btn btn-outline-white">ご予約はこちら</a>
     </div>
@@ -78,12 +87,25 @@ import Layout from '../layouts/Layout.astro';
       <div class="concept-body">
         <div class="divider-h"></div>
         <h2 class="section-title">漢方舎はふり屋とは</h2>
+
+        <h3 class="concept-sub-title">「はふり屋」という名前に込めた想い</h3>
         <p class="concept-text">
-          漢方薬をただ販売することが目的ではなく、「なぜ今その不調が起きているのか」を一緒に探していくことを大切にしています。
+          「はふり」とは、漢字で「祝」と書きます。
+          当店に足を運んでくださったすべての方が、心も体も健やかになり、元気になったことを心からお祝いできるように。
+          そんな願いを込めて、「漢方舎はふり屋」と名付けました。
+        </p>
+        <p class="concept-text">
+          お一人おひとりが本来持っている健やかさを取り戻し、自分らしく毎日を過ごしていけるよう、お手伝いをしていきたいと考えています。
+        </p>
+
+        <h3 class="concept-sub-title">私たちが大切にしていること</h3>
+        <p class="concept-text">
+          漢方薬をただ販売することが目的ではなく、「なぜ今、その不調が起きているのか」を一緒に探していくことを大切にしています。
         </p>
         <p class="concept-text">
           体調だけでなく、食事・睡眠・仕事・ストレス・便の状態や生理の様子など、一見関係ないように思えることまで丁寧にお伺いします。その一つひとつが、今のお体を理解するための大切なヒントになるからです。
         </p>
+
         <a href="/about" class="btn btn-outline">もっと見る</a>
       </div>
     </div>
@@ -273,9 +295,9 @@ import Layout from '../layouts/Layout.astro';
       <div class="access-inner">
         <div class="access-map">
           <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3241.4757317498506!2d139.5982!3d35.6897!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzXCsDQxJzIzLjAiTiAxMznCsDM1JzUzLjUiRQ!5e0!3m2!1sja!2sjp!4v1000000000000!5m2!1sja!2sjp"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3240.584072278037!2d139.5988337!3d35.687242100000006!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6018f2e62baa8b7f%3A0xb8a368d513fca6c!2z5ryi5pa56IiO44Gv44G144KK5bGLIOadseS6rOmDveadieS4puWMuuS5heaIkeWxsQ!5e0!3m2!1sja!2sjp!4v1796565121061!5m2!1sja!2sjp"
             width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade" title="漢方舎はふり屋 地図"
+            referrerpolicy="strict-origin-when-cross-origin" title="漢方舎はふり屋 地図"
           ></iframe>
         </div>
         <div class="access-info">
@@ -325,6 +347,39 @@ import Layout from '../layouts/Layout.astro';
 
 </Layout>
 
+<script>
+  // スライドショー
+  const slides = document.querySelectorAll<HTMLElement>('.hero-slide');
+  const dots   = document.querySelectorAll<HTMLElement>('.slide-dot');
+  let current  = 0;
+  let timer: ReturnType<typeof setInterval>;
+
+  function goTo(index: number) {
+    slides[current].classList.remove('is-active');
+    dots[current].classList.remove('is-active');
+    current = (index + slides.length) % slides.length;
+    slides[current].classList.add('is-active');
+    dots[current].classList.add('is-active');
+  }
+
+  function startAuto() {
+    timer = setInterval(() => goTo(current + 1), 5000);
+  }
+
+  // 初期化
+  slides[0].classList.add('is-active');
+  startAuto();
+
+  // ドットクリック
+  dots.forEach((dot, i) => {
+    dot.addEventListener('click', () => {
+      clearInterval(timer);
+      goTo(i);
+      startAuto();
+    });
+  });
+</script>
+
 <style>
 /* ─── Hero ─── */
 .hero {
@@ -333,107 +388,109 @@ import Layout from '../layouts/Layout.astro';
   min-height: 100svh;
 }
 
-/* ティールバンド */
-.hero-band-top,
-.hero-band-bottom {
-  background: var(--accent);
-  flex-shrink: 0;
-  height: 68px;
-}
-.hero-band-bottom {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* 和紙テクスチャステージ */
-.hero-stage {
+/* スライドショー（全画面） */
+.hero-slideshow {
   flex: 1;
-  display: flex;
-  align-items: stretch;
   position: relative;
   overflow: hidden;
-  background-image: url('/japanese-paper.png');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
 }
-
-/* ロゴ列 */
-.hero-logo-col {
-  flex: 0 0 40%;
+.hero-slides {
+  width: 100%;
+  height: 100%;
+}
+.hero-slide {
+  position: absolute;
+  inset: 0;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--sp-md);
-  padding: var(--sp-2xl);
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+.hero-slide.is-active { opacity: 1; }
+.slide-placeholder-label {
+  color: rgba(255,255,255,.15);
+  font-size: var(--text-xs);
+  letter-spacing: .3em;
+}
+.slide-1 { background: #2C3B35; }
+.slide-2 { background: #1E2420; }
+.slide-3 { background: #3a4a44; }
+
+/* テキストオーバーレイ（左寄せ・縦書き） */
+.hero-overlay {
+  position: absolute;
+  left: clamp(2rem, 6vw, 6rem);
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-xl);
+  z-index: 10;
 }
 .hero-emblem {
-  width: 180px;
+  width: 90px;
   height: auto;
-  filter: brightness(0.08);
-  mix-blend-mode: multiply;
+  filter: brightness(0) invert(1);
+  opacity: .85;
 }
-
-/* テキストエリア（ギザギザなし・和紙背景と一体化） */
-.hero-card {
-  flex: 1;
+.hero-copy {
   display: flex;
-  align-items: center;
-  justify-content: center;
+  align-items: flex-start;
   gap: var(--sp-md);
-  padding: var(--sp-3xl) clamp(2rem, 5%, 5rem);
-  background: transparent;
-  border-left: 1px solid rgba(100,80,50,.18);
 }
-/* メインコピーは縦書き（必須） */
 .hero-headline {
   writing-mode: vertical-rl;
-  font-size: clamp(2.2rem, 4vw, 3.5rem);
+  font-size: clamp(2rem, 3.5vw, 3.2rem);
   font-weight: 400;
-  letter-spacing: .12em;
+  letter-spacing: .15em;
   line-height: 1.3;
-  color: #1e2460;
-  flex-shrink: 0;
+  color: #fff;
+  text-shadow: 0 2px 20px rgba(0,0,0,.3);
 }
 .hero-sub-copy {
   writing-mode: vertical-rl;
-  font-size: clamp(1rem, 1.5vw, 1.3rem);
+  font-size: clamp(.8rem, 1.1vw, 1rem);
   font-weight: 300;
   letter-spacing: .22em;
-  color: #3a4080;
+  color: rgba(255,255,255,.8);
   line-height: 2.2;
-  flex-shrink: 0;
   align-self: flex-end;
-  padding-bottom: .5em;
-  opacity: .85;
 }
 
-/* スクロールインジケーター */
-.hero-scroll {
+/* ドットナビ */
+.slide-dots {
   position: absolute;
-  right: var(--sp-lg);
   bottom: var(--sp-xl);
+  left: 50%;
+  transform: translateX(-50%);
   display: flex;
-  flex-direction: column;
-  align-items: center;
   gap: var(--sp-sm);
-  font-size: var(--text-xs);
-  letter-spacing: .2em;
-  color: rgba(80,60,40,.4);
+  z-index: 10;
 }
-.scroll-line {
-  width: 1px;
-  height: 50px;
-  background: linear-gradient(to bottom, rgba(80,60,40,.4), transparent);
-  animation: scrollLine 2s ease-in-out infinite;
+.slide-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255,255,255,.35);
+  cursor: pointer;
+  padding: 0;
+  transition: background .3s, transform .3s;
 }
-@keyframes scrollLine {
-  0%   { transform: scaleY(0); transform-origin: top; }
-  50%  { transform: scaleY(1); transform-origin: top; }
-  51%  { transform: scaleY(1); transform-origin: bottom; }
-  100% { transform: scaleY(0); transform-origin: bottom; }
+.slide-dot.is-active {
+  background: #fff;
+  transform: scale(1.3);
+}
+
+/* ティールバンド */
+.hero-band-bottom {
+  background: var(--accent);
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 /* ─── 共通 ─── */
@@ -563,6 +620,15 @@ import Layout from '../layouts/Layout.astro';
   letter-spacing: .2em;
 }
 .concept-body { display: flex; flex-direction: column; gap: var(--sp-md); }
+.concept-sub-title {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  letter-spacing: .12em;
+  color: var(--accent);
+  margin-top: var(--sp-lg);
+  padding-bottom: var(--sp-xs);
+  border-bottom: 1px solid var(--border);
+}
 .concept-text { line-height: 2.1; letter-spacing: .05em; }
 
 /* ─── Features ─── */
@@ -656,19 +722,11 @@ import Layout from '../layouts/Layout.astro';
 /* ─── Responsive ─── */
 @media (max-width: 900px) {
   .features-grid, .menu-grid, .voice-preview-grid { grid-template-columns: 1fr 1fr; }
-  .hero-logo-col { flex: 0 0 36%; }
 }
 @media (max-width: 768px) {
-  .hero-stage { flex-direction: column; align-items: stretch; }
-  .hero-logo-col { flex: 0 0 auto; padding-block: var(--sp-xl); }
-  .hero-emblem { width: 130px; }
-  .hero-card {
-    border-left: none;
-    border-top: 1px solid rgba(100,80,50,.18);
-    padding: var(--sp-xl);
-    gap: var(--sp-lg);
-  }
-  .hero-headline { font-size: clamp(1.6rem, 7vw, 2.5rem); }
+  .hero-overlay { left: var(--sp-xl); gap: var(--sp-md); }
+  .hero-emblem { width: 60px; }
+  .hero-headline { font-size: clamp(1.6rem, 6vw, 2.4rem); }
   .concept-inner, .profile-inner, .access-inner { grid-template-columns: 1fr; }
   .profile-img-wrap, .profile-body { order: 0; }
   .features-grid, .menu-grid, .voice-preview-grid { grid-template-columns: 1fr; }

@@ -15,8 +15,8 @@ import Breadcrumb from '../components/Breadcrumb.astro';
   <section class="section-pad">
     <div class="container contact-wrap">
 
-      <!-- LINE誘導 -->
-      <div class="contact-line">
+      <!-- ① LINE予約 -->
+      <div class="contact-block">
         <p class="section-label">line</p>
         <div class="divider-h"></div>
         <h2 class="section-title">公式LINEからのご予約</h2>
@@ -34,21 +34,40 @@ import Breadcrumb from '../components/Breadcrumb.astro';
         </a>
       </div>
 
-      <div class="contact-divider">
-        <span>または</span>
+      <div class="contact-divider"><span>または</span></div>
+
+      <!-- ② ウェブ予約（reserva.be） -->
+      <div class="contact-block">
+        <p class="section-label">reservation</p>
+        <div class="divider-h"></div>
+        <h2 class="section-title">ウェブからのご予約</h2>
+        <p class="contact-desc">
+          予約サイトよりご希望の日時をお選びいただき、ご予約いただけます。
+        </p>
+        <a
+          href="https://reserva.be/hafuriya"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-accent"
+        >
+          予約サイトへ
+        </a>
       </div>
 
-      <!-- フォーム -->
-      <div class="contact-form-wrap">
-        <p class="section-label">form</p>
+      <div class="contact-divider"><span>ご予約前のお問い合わせ</span></div>
+
+      <!-- ③ お問合せフォーム -->
+      <div class="contact-block">
+        <p class="section-label">inquiry</p>
         <div class="divider-h"></div>
-        <h2 class="section-title">ウェブフォームからのご予約</h2>
+        <h2 class="section-title">お問い合わせ</h2>
         <p class="contact-desc">
-          下記フォームにご記入の上、送信してください。２営業日以内にご返信いたします。
+          ご予約前のご質問やご不明な点など、お気軽にお問い合わせください。
+          2営業日以内にメールにてご返信いたします。
         </p>
 
-        <form class="contact-form" name="contact" method="POST" data-netlify="true">
-          <input type="hidden" name="form-name" value="contact" />
+        <form class="contact-form" name="inquiry" method="POST" data-netlify="true">
+          <input type="hidden" name="form-name" value="inquiry" />
 
           <div class="form-group">
             <label for="name" class="form-label">お名前 <span class="required">必須</span></label>
@@ -61,29 +80,8 @@ import Breadcrumb from '../components/Breadcrumb.astro';
           </div>
 
           <div class="form-group">
-            <label for="phone" class="form-label">電話番号</label>
-            <input type="tel" id="phone" name="phone" class="form-input" placeholder="090-0000-0000" />
-          </div>
-
-          <div class="form-group">
-            <label class="form-label">ご来店希望日時 <span class="required">必須</span></label>
-            <input type="text" name="date1" class="form-input" placeholder="第1希望：例）11月15日（土）午前" required />
-            <input type="text" name="date2" class="form-input" placeholder="第2希望：例）11月18日（火）午後" style="margin-top: var(--sp-sm);" />
-          </div>
-
-          <div class="form-group">
-            <label for="type" class="form-label">ご来院の種別 <span class="required">必須</span></label>
-            <select id="type" name="type" class="form-select" required>
-              <option value="">選択してください</option>
-              <option value="初回">初回カウンセリング</option>
-              <option value="継続">継続カウンセリング</option>
-              <option value="inquiry">その他お問い合わせ</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="message" class="form-label">ご相談内容・ご質問</label>
-            <textarea id="message" name="message" class="form-textarea" rows="6" placeholder="気になる症状やご質問など、お気軽にお書きください。"></textarea>
+            <label for="message" class="form-label">お問い合わせ内容 <span class="required">必須</span></label>
+            <textarea id="message" name="message" class="form-textarea" rows="6" placeholder="ご質問やご不明な点をお気軽にお書きください。" required></textarea>
           </div>
 
           <div class="form-group">
@@ -146,7 +144,7 @@ import Breadcrumb from '../components/Breadcrumb.astro';
   gap: var(--sp-2xl);
 }
 
-.contact-line { display: flex; flex-direction: column; gap: var(--sp-md); }
+.contact-block { display: flex; flex-direction: column; gap: var(--sp-md); }
 .contact-desc { font-size: var(--text-sm); line-height: 2.1; letter-spacing: .05em; color: var(--text-light); }
 
 .btn-line {
@@ -182,12 +180,8 @@ import Breadcrumb from '../components/Breadcrumb.astro';
   background: var(--border);
 }
 
-.contact-form-wrap { display: flex; flex-direction: column; gap: var(--sp-md); }
-
 .contact-form { display: flex; flex-direction: column; gap: var(--sp-lg); margin-top: var(--sp-md); }
-
 .form-group { display: flex; flex-direction: column; gap: var(--sp-xs); }
-
 .form-label {
   font-size: var(--text-xs);
   letter-spacing: .1em;
@@ -203,8 +197,7 @@ import Breadcrumb from '../components/Breadcrumb.astro';
   padding: .1em .5em;
   letter-spacing: .05em;
 }
-
-.form-input, .form-select, .form-textarea {
+.form-input, .form-textarea {
   width: 100%;
   padding: var(--sp-md);
   font-family: var(--font-serif);
@@ -215,11 +208,9 @@ import Breadcrumb from '../components/Breadcrumb.astro';
   color: var(--text);
   outline: none;
   transition: border-color var(--transition);
-  appearance: none;
   letter-spacing: .05em;
 }
 .form-input:focus,
-.form-select:focus,
 .form-textarea:focus { border-color: var(--accent); }
 .form-textarea { resize: vertical; line-height: 1.9; }
 
@@ -234,7 +225,6 @@ import Breadcrumb from '../components/Breadcrumb.astro';
 }
 .form-check input { margin-top: .2em; accent-color: var(--accent); flex-shrink: 0; }
 .form-check a { color: var(--accent); text-decoration: underline; }
-
 .form-submit { align-self: flex-start; }
 
 /* Info strip */
