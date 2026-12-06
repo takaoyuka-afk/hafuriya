@@ -81,13 +81,95 @@ import Breadcrumb from '../components/Breadcrumb.astro';
           <p>カウンセリングでご提案した漢方薬をお取り扱いしています。</p>
         </div>
         <div class="product-card">
-          <h3 class="product-title vertical">健康食品・<br>健康茶</h3>
+          <h3 class="product-title vertical">健康食品健康茶</h3>
           <p>体質や季節に合わせたセルフケアのための健康食品・健康茶を取り揃えています。</p>
         </div>
         <div class="product-card">
-          <h3 class="product-title vertical">化粧品・<br>美容</h3>
+          <h3 class="product-title vertical">化粧品美容</h3>
           <p>東洋医学の視点から選んだ、美と健康にまつわる関連商品を取り揃えています。オンラインショップへの掲載はなく、写真と商品情報にてご案内しております。詳細はお気軽にお問い合わせください。</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 星詠みセッション -->
+  <section class="section-pad">
+    <div class="container">
+      <p class="section-label">hoshiyomi</p>
+      <div class="divider-h"></div>
+      <h2 class="section-title">星詠みセッション</h2>
+
+      <blockquote class="hoshi-quote">
+        星は、あなたが忘れかけていた自分を映し出す。
+      </blockquote>
+
+      <div class="hoshi-intro">
+        <p>
+          自分のことは、自分が一番よく分かっている。<br>
+          本当にそうでしょうか。
+        </p>
+        <p>
+          漢方舎はふり屋の星詠みは、生まれた瞬間の星の配置から、あなたが持って生まれた気質や才能、思考や行動の傾向を読み解きます。
+          西洋占星術と東洋医学、ふたつの視点を交えながら、星から見えてくる自分の特性を身体のこと、日々の暮らし、仕事、そして生き方へとつなげていきます。
+        </p>
+        <p>
+          星から答えを与えてもらうのではなく、星を通して自分の中にある答えに気づくこと。<br>
+          人生を動かすスイッチは、いつだって自分の中にあります。
+        </p>
+        <a
+          href="https://note.com/hafuriya"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hoshi-note-link"
+        >星詠みについての想いを、noteで詳しく綴っています →</a>
+      </div>
+
+      <div class="menu-table-wrap">
+        <table class="menu-table hoshi-table">
+          <thead>
+            <tr>
+              <th></th>
+              <th>メニュー</th>
+              <th>料金</th>
+              <th>内容</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="hoshi-num">A面</td>
+              <td>星詠みセッション A面</td>
+              <td class="hoshi-price">3,300円</td>
+              <td>自分の本質を知る。生まれた瞬間のホロスコープからあなたの基本的な気質や本質を読み解く。</td>
+            </tr>
+            <tr>
+              <td class="hoshi-num">B面</td>
+              <td>星詠みセッション B面</td>
+              <td class="hoshi-price">5,500円</td>
+              <td>自分の可能性を活かす。10天体を総合的に読み解き、才能・ビジネスへの活かし方・東洋医学の視点も交えた生活養生をお伝えする。</td>
+            </tr>
+            <tr>
+              <td class="hoshi-num">NEXT</td>
+              <td>星詠みセッション NEXT</td>
+              <td class="hoshi-price">8,800円</td>
+              <td>人生の流れを読み解く。B面の総合リーディングに加え、プログレス・トランジットから現在の人生テーマを読み解く。</td>
+            </tr>
+            <tr>
+              <td class="hoshi-num">UPDATE</td>
+              <td>星詠みセッション UPDATE</td>
+              <td class="hoshi-price">5,500円</td>
+              <td>今を見つめ直す。以前に星詠みセッションを受けた方向け。現在の星の動きから今の時期を読み解く。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="hoshi-notes">
+        <ul>
+          <li>星詠みセッションは、漢方相談を受けられる方を対象とした希望制のメニューです。</li>
+          <li>星詠みのみの単独セッションは承っておりません。漢方相談と組み合わせてのご提供となります。</li>
+          <li>星詠み料金は漢方相談料とは別途となります。</li>
+          <li>生年月日・出生時刻・出生地をお伺いします。出生時刻が不明な場合は、読み解ける範囲が一部限られます。</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -150,16 +232,73 @@ import Breadcrumb from '../components/Breadcrumb.astro';
 
 .products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-lg); margin-top: var(--sp-xl); }
 .product-card { background: var(--base); padding: var(--sp-xl) var(--sp-lg); display: flex; flex-direction: column; gap: var(--sp-md); border-top: 2px solid var(--accent); }
-.product-title { font-size: var(--text-lg); font-weight: 300; letter-spacing: .12em; height: 5em; color: var(--ink); }
+.product-title { font-size: var(--text-lg); font-weight: 300; letter-spacing: .12em; height: auto; white-space: nowrap; color: var(--ink); }
 .product-card p { font-size: var(--text-sm); line-height: 2; color: var(--text-light); }
 
 .cta-center { display: flex; flex-direction: column; align-items: center; gap: var(--sp-md); text-align: center; }
 .cta-center p { font-size: var(--text-md); line-height: 2; }
 .cta-btns { display: flex; gap: var(--sp-md); flex-wrap: wrap; justify-content: center; margin-top: var(--sp-md); }
 
+.hoshi-quote {
+  font-size: var(--text-lg);
+  font-weight: 300;
+  letter-spacing: .15em;
+  line-height: 2;
+  color: var(--accent);
+  border-left: 2px solid var(--accent);
+  padding-left: var(--sp-lg);
+  margin-block: var(--sp-xl);
+}
+
+.hoshi-intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-lg);
+  max-width: 640px;
+  margin-bottom: var(--sp-2xl);
+}
+.hoshi-intro p { font-size: var(--text-sm); line-height: 2.2; letter-spacing: .05em; }
+
+.hoshi-note-link {
+  font-size: var(--text-xs);
+  letter-spacing: .08em;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: .3em;
+  transition: opacity var(--transition);
+}
+.hoshi-note-link:hover { opacity: .7; }
+
+.hoshi-table .hoshi-num {
+  font-size: var(--text-xs);
+  letter-spacing: .1em;
+  color: var(--accent);
+  white-space: nowrap;
+  font-weight: 500;
+}
+.hoshi-table .hoshi-price { white-space: nowrap; font-weight: 500; }
+.hoshi-table td:last-child { font-size: var(--text-xs); color: var(--text-light); line-height: 1.9; }
+
+.hoshi-notes {
+  margin-top: var(--sp-xl);
+  padding: var(--sp-lg);
+  background: var(--base-dark);
+}
+.hoshi-notes ul { list-style: none; display: flex; flex-direction: column; gap: var(--sp-sm); }
+.hoshi-notes li {
+  font-size: var(--text-xs);
+  line-height: 1.9;
+  letter-spacing: .05em;
+  color: var(--text-light);
+  padding-left: var(--sp-md);
+  position: relative;
+}
+.hoshi-notes li::before { content: '※'; position: absolute; left: 0; color: var(--accent); }
+
 @media (max-width: 768px) {
   .products-grid { grid-template-columns: 1fr; }
   .cta-btns { flex-direction: column; width: 100%; }
   .cta-btns .btn { width: 100%; justify-content: center; }
+  .hoshi-table td:last-child { display: none; }
 }
 </style>
