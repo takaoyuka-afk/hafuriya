@@ -124,6 +124,15 @@ import Breadcrumb from '../components/Breadcrumb.astro';
         >星詠みについての想いを、noteで詳しく綴っています →</a>
       </div>
 
+      <div class="hoshi-report">
+        <img
+          src="/images/hoshiyomi-report.png"
+          alt="星詠みセッションレポートのイメージ"
+          class="hoshi-report-img"
+        />
+        <p class="hoshi-report-caption">セッション後にレポートをお渡しします</p>
+      </div>
+
       <div class="menu-table-wrap">
         <table class="menu-table hoshi-table">
           <thead>
@@ -258,6 +267,25 @@ import Breadcrumb from '../components/Breadcrumb.astro';
   margin-bottom: var(--sp-2xl);
 }
 .hoshi-intro p { font-size: var(--text-sm); line-height: 2.2; letter-spacing: .05em; }
+
+.hoshi-report {
+  margin-block: var(--sp-2xl);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-sm);
+}
+.hoshi-report-img {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  display: block;
+}
+.hoshi-report-caption {
+  font-size: var(--text-xs);
+  color: var(--text-light);
+  letter-spacing: .1em;
+}
 
 .hoshi-note-link {
   font-size: var(--text-xs);
