@@ -52,7 +52,11 @@ const sns = [
     </div>
 
     <div class="footer-bottom">
-      <a href="/tenpo" class="footer-legal">店舗管理及び運営に関する事項</a>
+      <div class="footer-legal-links">
+        <a href="/tenpo" class="footer-legal">店舗管理及び運営に関する事項</a>
+        <a href="/privacy-policy/" class="footer-legal">プライバシーポリシー</a>
+        <a href="/legal/" class="footer-legal">特定商取引法に基づく表記</a>
+      </div>
       <small>&copy; 2025 漢方舎はふり屋. All rights reserved.</small>
     </div>
   </div>
@@ -145,6 +149,12 @@ address {
   letter-spacing: .1em;
 }
 
+.footer-legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sp-md);
+}
 .footer-legal {
   font-size: var(--text-xs);
   color: rgba(248, 246, 241, .5);
