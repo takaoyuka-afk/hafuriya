@@ -550,18 +550,13 @@ import Layout from '../layouts/Layout.astro';
   gap: var(--sp-2xl);
   margin-bottom: var(--sp-2xl);
 }
-.persona-title { flex-shrink: 0; }
-.persona-photo {
-  width: 220px;
-  flex-shrink: 0;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-  display: block;
-}
-.persona-list { list-style: none; display: flex; flex-direction: row-reverse; gap: var(--sp-xl); flex: 1; }
-.persona-item { display: flex; flex-direction: column; gap: var(--sp-md); flex: 1; }
-.persona-num { font-size: var(--text-xl); font-weight: 300; color: var(--accent); line-height: 1; }
+.persona-photo { order: 1; width: 220px; flex-shrink: 0; aspect-ratio: 3 / 4; object-fit: cover; display: block; }
+.persona-list { order: 2; list-style: none; display: flex; flex-direction: row-reverse; gap: var(--sp-xl); flex: 1; }
+.persona-title { order: 3; flex-shrink: 0; }
+.persona-item { display: flex; flex-direction: row; align-items: flex-start; gap: var(--sp-sm); flex: 1; }
+.persona-num { order: 2; font-size: var(--text-xl); font-weight: 300; color: var(--accent); line-height: 1; flex-shrink: 0; }
 .persona-item p {
+  order: 1;
   writing-mode: vertical-rl;
   font-size: var(--text-sm);
   line-height: 2;
@@ -714,5 +709,14 @@ import Layout from '../layouts/Layout.astro';
   .reserve-cta-btns { flex-direction: column; width: 100%; }
   .reserve-cta-btns .btn { width: 100%; justify-content: center; }
   .hero-text-wrap { flex-direction: column; }
+
+  /* こんな方へ — モバイル */
+  .persona-layout { flex-direction: column; gap: var(--sp-xl); }
+  .persona-title { order: 1; writing-mode: horizontal-tb; font-size: var(--text-xl); height: auto; }
+  .persona-photo { order: 2; width: 100%; max-height: 280px; }
+  .persona-list { order: 3; flex-direction: column; gap: var(--sp-lg); }
+  .persona-item { flex-direction: row; align-items: flex-start; gap: var(--sp-md); }
+  .persona-num { order: 0; font-size: var(--text-lg); }
+  .persona-item p { order: 0; writing-mode: horizontal-tb; height: auto; font-size: var(--text-sm); line-height: 2; }
 }
 </style>
