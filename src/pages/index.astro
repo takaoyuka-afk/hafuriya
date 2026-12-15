@@ -558,13 +558,14 @@ import Layout from '../layouts/Layout.astro';
   object-fit: cover;
   display: block;
 }
-.persona-list { list-style: none; display: flex; flex-direction: column; gap: var(--sp-xl); flex: 1; justify-content: center; }
-.persona-item { display: flex; flex-direction: column; gap: var(--sp-sm); }
+.persona-list { list-style: none; display: flex; flex-direction: row; gap: var(--sp-xl); flex: 1; }
+.persona-item { display: flex; flex-direction: column; gap: var(--sp-md); flex: 1; }
 .persona-num { font-size: var(--text-xl); font-weight: 300; color: var(--accent); line-height: 1; }
 .persona-item p {
+  writing-mode: vertical-rl;
   font-size: var(--text-sm);
-  line-height: 2.1;
-  letter-spacing: .05em;
+  line-height: 2;
+  letter-spacing: .15em;
 }
 .persona-closing { font-size: var(--text-lg); font-weight: 500; letter-spacing: .1em; text-align: center; color: var(--ink); padding-top: var(--sp-xl); border-top: 1px solid var(--border); }
 
