@@ -50,27 +50,19 @@ import Layout from '../layouts/Layout.astro';
       <div class="divider" style="margin-block: var(--sp-md);"></div>
       <div class="persona-layout">
         <h2 class="section-title vertical persona-title">こんな方へ</h2>
+        <img src="/images/for-you.jpg" alt="はふり屋に来られるお客様" class="persona-photo" />
         <ul class="persona-list">
           <li class="persona-item">
             <span class="persona-num">01</span>
-            <div class="persona-body">
-              <p>なんとなく不調があることには気づいているのに、日々の生活に追われてそのままにしてきた。</p>
-              <div class="persona-img"></div>
-            </div>
+            <p>なんとなく不調があることには気づいているのに、日々の生活に追われてそのままにしてきた。</p>
           </li>
           <li class="persona-item">
             <span class="persona-num">02</span>
-            <div class="persona-body">
-              <p>病院に行けば一時的に改善するけれど、毎年同じ季節に同じ不調を繰り返している。</p>
-              <div class="persona-img"></div>
-            </div>
+            <p>病院に行けば一時的に改善するけれど、毎年同じ季節に同じ不調を繰り返している。</p>
           </li>
           <li class="persona-item">
             <span class="persona-num">03</span>
-            <div class="persona-body">
-              <p>そろそろ本気で、自分の体と向き合いたい。自分の力で治したいという気持ちがある。</p>
-              <div class="persona-img"></div>
-            </div>
+            <p>そろそろ本気で、自分の体と向き合いたい。自分の力で治したいという気持ちがある。</p>
           </li>
         </ul>
       </div>
@@ -82,7 +74,7 @@ import Layout from '../layouts/Layout.astro';
   <section class="concept section-pad">
     <div class="concept-inner container">
       <div class="concept-img-wrap">
-        <div class="placeholder-img"></div>
+        <img src="/images/about-top.jpg" alt="漢方舎はふり屋" class="concept-img" />
       </div>
       <div class="concept-body">
         <div class="divider-h"></div>
@@ -413,9 +405,9 @@ import Layout from '../layouts/Layout.astro';
   font-size: var(--text-xs);
   letter-spacing: .3em;
 }
-.slide-1 { background: #2C3B35; }
-.slide-2 { background: #1E2420; }
-.slide-3 { background: #3a4a44; }
+.slide-1 { background: url('/images/top-slide-1.jpg') center/cover no-repeat; }
+.slide-2 { background: url('/images/top-slide-2.jpg') center/cover no-repeat; }
+.slide-3 { background: url('/images/top-slide-3.jpg') center/cover no-repeat; }
 
 /* テキストオーバーレイ（左寄せ・縦書き） */
 .hero-overlay {
@@ -559,48 +551,31 @@ import Layout from '../layouts/Layout.astro';
   margin-bottom: var(--sp-2xl);
 }
 .persona-title { flex-shrink: 0; }
-.persona-list { list-style: none; display: flex; flex-direction: row; gap: var(--sp-xl); flex: 1; }
-.persona-item { display: flex; flex-direction: column; gap: var(--sp-md); flex: 1; }
-.persona-num { font-size: var(--text-xl); font-weight: 300; color: var(--accent); line-height: 1; }
-.persona-body {
-  display: flex;
-  flex-direction: row-reverse;
-  align-items: stretch;
-  gap: var(--sp-md);
-  flex: 1;
-}
-.persona-item p {
-  writing-mode: vertical-rl;
-  font-size: var(--text-sm);
-  line-height: 2;
-  letter-spacing: .15em;
+.persona-photo {
+  width: 220px;
   flex-shrink: 0;
-  height: calc(160px * 4 / 3);
-}
-.persona-img {
-  width: 160px;
-  flex-shrink: 0;
-  align-self: flex-start;
   aspect-ratio: 3 / 4;
-  background: linear-gradient(160deg, #2C3B35 0%, #1E2420 100%);
-  position: relative;
-  overflow: hidden;
+  object-fit: cover;
+  display: block;
 }
-.persona-img::after {
-  content: '写真';
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: rgba(255,255,255,.25);
-  font-size: var(--text-xs);
-  letter-spacing: .15em;
+.persona-list { list-style: none; display: flex; flex-direction: column; gap: var(--sp-xl); flex: 1; justify-content: center; }
+.persona-item { display: flex; flex-direction: column; gap: var(--sp-sm); }
+.persona-num { font-size: var(--text-xl); font-weight: 300; color: var(--accent); line-height: 1; }
+.persona-item p {
+  font-size: var(--text-sm);
+  line-height: 2.1;
+  letter-spacing: .05em;
 }
 .persona-closing { font-size: var(--text-lg); font-weight: 500; letter-spacing: .1em; text-align: center; color: var(--ink); padding-top: var(--sp-xl); border-top: 1px solid var(--border); }
 
 /* ─── Concept ─── */
 .concept-inner { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2xl); align-items: center; }
+.concept-img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  display: block;
+}
 .placeholder-img {
   width: 100%;
   aspect-ratio: 4 / 5;

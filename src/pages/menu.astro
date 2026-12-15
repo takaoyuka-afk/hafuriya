@@ -77,14 +77,17 @@ import Breadcrumb from '../components/Breadcrumb.astro';
       </p>
       <div class="products-grid">
         <div class="product-card">
+          <img src="/images/product-kampo.jpg" alt="漢方薬" class="product-img" />
           <h3 class="product-title vertical">漢方薬</h3>
           <p>カウンセリングでご提案した漢方薬をお取り扱いしています。</p>
         </div>
         <div class="product-card">
+          <img src="/images/product-health.jpg" alt="健康食品・健康茶" class="product-img" />
           <h3 class="product-title vertical">健康食品<br>健康茶</h3>
           <p>体質や季節に合わせたセルフケアのための健康食品・健康茶を取り揃えています。</p>
         </div>
         <div class="product-card">
+          <img src="/images/product-beauty.jpg" alt="化粧品・美容" class="product-img" />
           <h3 class="product-title vertical">化粧品<br>美容</h3>
           <p>東洋医学の視点から選んだ、美と健康にまつわる関連商品を取り揃えています。詳細はお気軽にお問い合わせください。</p>
         </div>
@@ -122,6 +125,10 @@ import Breadcrumb from '../components/Breadcrumb.astro';
           rel="noopener noreferrer"
           class="hoshi-note-link"
         >星詠みについての想いを、noteで詳しく綴っています →</a>
+      </div>
+
+      <div class="hoshi-session-img-wrap">
+        <img src="/images/hoshiyomi-session.jpg" alt="星詠みセッションの様子" class="hoshi-session-img" />
       </div>
 
       <div class="hoshi-report">
@@ -236,6 +243,7 @@ import Breadcrumb from '../components/Breadcrumb.astro';
 
 .products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-lg); margin-top: var(--sp-xl); }
 .product-card { background: var(--base); padding: var(--sp-xl) var(--sp-lg); display: flex; flex-direction: column; gap: var(--sp-md); border-top: 2px solid var(--accent); }
+.product-img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
 .product-title { font-size: var(--text-lg); font-weight: 300; letter-spacing: .12em; height: 5em; color: var(--ink); }
 .product-card p { font-size: var(--text-sm); line-height: 2; color: var(--text-light); }
 
@@ -262,6 +270,9 @@ import Breadcrumb from '../components/Breadcrumb.astro';
   margin-bottom: var(--sp-2xl);
 }
 .hoshi-intro p { font-size: var(--text-sm); line-height: 2.2; letter-spacing: .05em; }
+
+.hoshi-session-img-wrap { margin-bottom: var(--sp-xl); }
+.hoshi-session-img { width: 100%; max-height: 480px; object-fit: cover; display: block; }
 
 .hoshi-report {
   margin-block: var(--sp-2xl);

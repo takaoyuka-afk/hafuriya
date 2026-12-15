@@ -15,7 +15,7 @@ import Breadcrumb from '../components/Breadcrumb.astro';
   <!-- コンセプト -->
   <section class="section-pad">
     <div class="container content-grid">
-      <div class="placeholder-img side-img"></div>
+      <img src="/images/about-philosophy.jpg" alt="私たちの考え方" class="side-img side-photo" />
       <div class="text-body">
         <p class="section-label">philosophy</p>
         <div class="divider-h"></div>
@@ -45,7 +45,7 @@ import Breadcrumb from '../components/Breadcrumb.astro';
           一見不思議に思われる内容もあるかもしれませんが、その一つひとつが今のお体を理解するための大切なヒントになります。まずはしっかりお話を伺って、お一人おひとりの生活や考え方・ご希望を尊重しながら、一緒に改善方法を考えていきます。
         </p>
       </div>
-      <div class="placeholder-img side-img"></div>
+      <img src="/images/about-counseling.jpg" alt="カウンセリングで大切にしていること" class="side-img side-photo" />
     </div>
   </section>
 
@@ -70,7 +70,7 @@ import Breadcrumb from '../components/Breadcrumb.astro';
   <!-- 代表プロフィール -->
   <section class="section-pad bg-dark">
     <div class="container content-grid">
-      <div class="placeholder-img side-img profile-img-shape"></div>
+      <img src="/images/profile-masayoshi.jpg" alt="代表 太田正芳" class="side-img profile-img-shape side-photo" />
       <div class="text-body">
         <p class="section-label">profile</p>
         <div class="divider-h"></div>
@@ -101,7 +101,7 @@ import Breadcrumb from '../components/Breadcrumb.astro';
           <a href="https://www.youtube.com/@kanpo_hafuriya" target="_blank" rel="noopener noreferrer">YouTube</a>
         </div>
       </div>
-      <div class="placeholder-img side-img profile-img-shape"></div>
+      <img src="/images/profile-satomi.jpg" alt="店舗管理者 太田さとみ" class="side-img profile-img-shape side-photo" />
     </div>
   </section>
 
@@ -130,9 +130,10 @@ import Breadcrumb from '../components/Breadcrumb.astro';
   align-items: center;
 }
 .content-grid.reverse .text-body { order: 1; }
-.content-grid.reverse .placeholder-img { order: 2; }
+.content-grid.reverse .side-photo { order: 2; }
 
 .side-img { aspect-ratio: 4 / 5; }
+.side-photo { width: 100%; object-fit: cover; display: block; }
 .profile-img-shape { aspect-ratio: 3 / 4; }
 
 .text-body {
