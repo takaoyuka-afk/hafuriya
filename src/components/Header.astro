@@ -291,7 +291,7 @@ const nav = [
 
 .overlay-logo {
   display: block;
-  margin-bottom: var(--sp-lg);
+  margin-bottom: var(--sp-2xl);
 }
 .overlay-logo:hover { opacity: .65; }
 .overlay-logo-img {
@@ -312,13 +312,21 @@ const nav = [
 }
 .overlay-cta {
   margin-top: var(--sp-xl);
+  background: var(--accent);
+  color: var(--white);
+  border-color: var(--accent);
+}
+.overlay-cta:hover {
+  background: transparent;
+  color: var(--accent);
+  opacity: 1;
 }
 
 /* ─── Mobile ─── */
 @media (max-width: 768px) {
   .site-sidebar { display: none; }
   .pc-hamburger { display: none; }
-  .nav-panel { width: 100%; transform: none; }
+  .nav-panel { width: min(320px, 85vw); }
 
   .mobile-header {
     display: flex;
