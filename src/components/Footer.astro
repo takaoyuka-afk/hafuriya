@@ -188,7 +188,9 @@ address {
 
 @media (max-width: 768px) {
   .footer-top { grid-template-columns: 1fr; gap: var(--sp-xl); }
-  .footer-legal-links { flex-direction: column; align-items: center; gap: var(--sp-sm); }
+  .footer-legal-links { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: var(--sp-sm) var(--sp-md); }
+  .footer-legal { text-align: center; }
+  .footer-legal:last-child { flex: 0 0 100%; }
   .site-footer { padding-bottom: calc(var(--sp-xl) + 72px); }
 }
 </style>
