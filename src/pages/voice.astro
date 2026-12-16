@@ -389,6 +389,10 @@ const categoriesData = categories.map(cat => ({
 @media (max-width: 768px) {
   .voice-grid { grid-template-columns: 1fr; }
   .category-nav-list { grid-template-columns: repeat(2, 1fr); }
+  .category-nav-link { white-space: normal; }
   .sp-br { display: block; }
+}
+@media (max-width: 480px) {
+  .category-nav-list { grid-template-columns: 1fr; }
 }
 </style>
