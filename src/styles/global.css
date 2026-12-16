@@ -194,3 +194,8 @@ a:hover { opacity: .7; }
   border-color: #333;
   opacity: 1;
 }
+
+.sp-br { display: none; }
+@media (max-width: 768px) {
+  .sp-br { display: block; }
+}
