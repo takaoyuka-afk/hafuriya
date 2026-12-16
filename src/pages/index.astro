@@ -306,20 +306,20 @@ import Layout from '../layouts/Layout.astro';
 
   <!-- ⑨ 予約CTA -->
   <section class="reserve-cta">
-    <div class="reserve-cta-inner container">
+    <div class="container reserve-cta-inner">
+      <p class="section-label">reservation</p>
+      <div class="divider"></div>
       <div class="reserve-cta-titles">
         <span class="reserve-cta-title vertical">ご予約</span>
         <span class="reserve-cta-title vertical">お問い合わせ</span>
       </div>
-      <div class="reserve-cta-body">
-        <p>初めての方も、お気軽にご連絡ください。<br>ウェブ予約フォームまたは公式LINEからご予約いただけます。</p>
-        <div class="reserve-cta-btns">
-          <a href="/contact" class="btn btn-accent">ウェブ予約フォーム</a>
-          <a href="https://s.lmes.jp/landing-qr/2008346574-nobP7yVk?uLand=L017rk"
-            target="_blank" rel="noopener noreferrer" class="btn btn-outline-white">
-            公式LINEはこちら
-          </a>
-        </div>
+      <p class="reserve-cta-text">初めての方も、お気軽にご連絡ください。</p>
+      <div class="reserve-cta-btns">
+        <a href="/contact" class="btn btn-teal">Web予約フォーム</a>
+        <a href="https://s.lmes.jp/landing-qr/2008346574-nobP7yVk?uLand=L017rk"
+          target="_blank" rel="noopener noreferrer" class="btn btn-dark">
+          公式LINEはこちら
+        </a>
       </div>
     </div>
   </section>
@@ -665,13 +665,12 @@ import Layout from '../layouts/Layout.astro';
 .access-row dd { font-size: var(--text-sm); line-height: 2; white-space: nowrap; }
 
 /* ─── Reserve CTA ─── */
-.reserve-cta { background: var(--accent); color: var(--white); padding-block: var(--sp-3xl); }
-.reserve-cta-inner { display: flex; gap: var(--sp-2xl); align-items: center; }
-.reserve-cta-titles { display: flex; gap: var(--sp-md); flex-shrink: 0; }
-.reserve-cta-title { font-size: var(--text-2xl); font-weight: 300; letter-spacing: .15em; }
-.reserve-cta-body { display: flex; flex-direction: column; gap: var(--sp-xl); }
-.reserve-cta-body p { font-size: var(--text-md); line-height: 2; color: rgba(255,255,255,.8); }
-.reserve-cta-btns { display: flex; gap: var(--sp-md); flex-wrap: wrap; }
+.reserve-cta { background: var(--base); padding-block: var(--sp-3xl); }
+.reserve-cta-inner { display: flex; flex-direction: column; align-items: center; gap: var(--sp-md); text-align: center; }
+.reserve-cta-titles { display: flex; flex-direction: row-reverse; gap: var(--sp-lg); justify-content: center; }
+.reserve-cta-title { font-size: var(--text-lg); font-weight: 300; letter-spacing: .15em; color: var(--ink); }
+.reserve-cta-text { font-size: var(--text-sm); line-height: 2; }
+.reserve-cta-btns { display: flex; gap: var(--sp-md); flex-wrap: wrap; justify-content: center; margin-top: var(--sp-md); }
 
 /* ─── Responsive ─── */
 @media (max-width: 900px) {
@@ -686,12 +685,8 @@ import Layout from '../layouts/Layout.astro';
   .concept-inner, .profile-inner, .access-inner { grid-template-columns: 1fr; }
   .profile-img-wrap, .profile-body { order: 0; }
   .features-grid, .menu-grid, .voice-preview-grid { grid-template-columns: 1fr; }
-  .reserve-cta-inner { flex-direction: column; text-align: center; }
-  .reserve-cta-titles { flex-direction: row; }
-  .reserve-cta-title { writing-mode: horizontal-tb; }
   .reserve-cta-btns { flex-direction: column; width: 100%; }
   .reserve-cta-btns .btn { width: 100%; justify-content: center; }
-  .hero-text-wrap { flex-direction: column; }
 
   /* こんな方へ — モバイル */
   .persona-layout { flex-direction: column; gap: var(--sp-xl); }
