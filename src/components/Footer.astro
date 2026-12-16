@@ -20,6 +20,7 @@ const sns = [
 <footer class="site-footer">
   <div class="footer-inner container">
     <div class="footer-top">
+
       <div class="footer-info">
         <a href="/" class="footer-logo-wrap">
           <img src="/logo_2color.png" alt="漢方舎はふり屋" class="footer-logo-img" />
@@ -33,6 +34,41 @@ const sns = [
           火〜金 10:00〜19:00 &ensp;土 10:00〜18:00<br>
           <span class="footer-closed">定休日：日・月・祝日・年末年始</span>
         </p>
+
+        <div class="footer-sns">
+          {sns.map(({ label, href }) => (
+            <a href={href} target="_blank" rel="noopener noreferrer" class="footer-sns-link" aria-label={label}>
+              {label === 'Instagram' && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                  <circle cx="12" cy="12" r="4.5"/>
+                  <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/>
+                </svg>
+              )}
+              {label === 'YouTube' && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20.05 12 20.05 12 20.05s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/>
+                  <polygon points="9.75 15.02 15.5 12 9.75 8.98" fill="currentColor" stroke="none"/>
+                </svg>
+              )}
+              {label === 'note' && (
+                <svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true">
+                  <path d="M15.59 3H4.41A1.41 1.41 0 0 0 3 4.41v15.18A1.41 1.41 0 0 0 4.41 21h15.18A1.41 1.41 0 0 0 21 19.59V8.41L15.59 3zM9 17H7v-2h2v2zm0-4H7v-2h2v2zm0-4H7V7h2v2zm5 8h-3v-2h3v2zm0-4h-3v-2h3v2zm0-4h-3V7h3v2zm2-5.59V9h3.59L16 3.41z"/>
+                </svg>
+              )}
+              {label === 'X' && (
+                <svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.747l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.911-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                </svg>
+              )}
+              {label === 'Threads' && (
+                <svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true">
+                  <path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.028-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.642-2.05 1.646-1.819 1.676-4.14 1.42-5.593-.316-1.904-1.396-3.503-3.058-4.635-.277 1.587-.776 2.95-1.496 4.08-.943 1.47-2.18 2.368-3.675 2.67-1.173.237-2.38.1-3.337-.381-1.249-.625-2.023-1.73-2.187-3.108-.386-3.262 2.09-5.316 4.776-5.516.904-.066 1.76.004 2.556.21-.05-.602-.187-1.077-.412-1.432-.395-.617-1.045-.932-1.934-.938h-.012c-.65 0-1.616.18-2.213 1.21l-1.73-1.063C8.182 4.65 9.812 4 11.597 4c1.813.013 3.167.667 4.023 1.945.72 1.08 1.063 2.572 1.021 4.436 2.017 1.168 3.37 2.973 3.794 5.388.355 2.14.044 5.395-2.258 7.941C16.56 23.277 14.526 24 12.186 24zm.95-14.728c-1.027.075-2.785.527-2.542 2.481.11.9.598 1.542 1.374 1.805.639.218 1.49.192 2.207-.07.9-.325 1.597-.998 2.096-1.985-.737-.272-1.6-.432-2.638-.455a6.9 6.9 0 0 0-.497.224z"/>
+                </svg>
+              )}
+            </a>
+          ))}
+        </div>
       </div>
 
       <nav class="footer-nav" aria-label="フッターナビ">
@@ -41,14 +77,6 @@ const sns = [
         ))}
       </nav>
 
-      <div class="footer-sns">
-        <p class="footer-sns-label">SNS</p>
-        {sns.map(({ label, href }) => (
-          <a href={href} target="_blank" rel="noopener noreferrer" class="footer-sns-link">
-            {label}
-          </a>
-        ))}
-      </div>
     </div>
 
     <div class="footer-bottom">
@@ -71,11 +99,9 @@ const sns = [
   font-size: var(--text-xs);
 }
 
-.footer-inner { }
-
 .footer-top {
   display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr;
+  grid-template-columns: 1.5fr 1fr;
   gap: var(--sp-2xl);
   padding-bottom: var(--sp-xl);
   border-bottom: 1px solid rgba(248, 246, 241, .12);
@@ -102,12 +128,29 @@ address {
 .footer-hours { line-height: 1.8; }
 .footer-closed { color: rgba(248, 246, 241, .5); }
 
+.footer-sns {
+  display: flex;
+  flex-direction: row;
+  gap: var(--sp-md);
+  margin-top: var(--sp-lg);
+}
+.footer-sns-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(248, 246, 241, .7);
+  transition: color var(--transition), opacity var(--transition);
+}
+.footer-sns-link:hover { color: rgba(248, 246, 241, 1); opacity: 1; }
+.footer-sns-link svg { width: 20px; height: 20px; }
+
 .footer-nav {
   display: flex;
   flex-direction: row-reverse;
   gap: var(--sp-lg);
   padding-top: .25rem;
   align-items: flex-start;
+  justify-content: flex-start;
 }
 .footer-nav-link {
   writing-mode: vertical-rl;
@@ -116,31 +159,7 @@ address {
   color: rgba(248, 246, 241, 1);
   transition: color var(--transition);
 }
-.footer-nav-link:hover {
-  color: var(--base);
-  opacity: 1;
-}
-
-.footer-sns {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-sm);
-  padding-top: .25rem;
-}
-.footer-sns-label {
-  font-size: var(--text-xs);
-  letter-spacing: .2em;
-  color: rgba(248, 246, 241, .4);
-  margin-bottom: var(--sp-xs);
-}
-.footer-sns-link {
-  letter-spacing: .08em;
-  transition: color var(--transition);
-}
-.footer-sns-link:hover {
-  color: rgba(248, 246, 241, .8);
-  opacity: 1;
-}
+.footer-nav-link:hover { color: var(--base); opacity: 1; }
 
 .footer-bottom {
   display: flex;
@@ -165,15 +184,9 @@ address {
   text-decoration: underline;
   text-underline-offset: .2em;
 }
-.footer-legal:hover {
-  color: #fff;
-  opacity: 1;
-}
+.footer-legal:hover { color: #fff; opacity: 1; }
 
 @media (max-width: 768px) {
-  .footer-top {
-    grid-template-columns: 1fr;
-    gap: var(--sp-xl);
-  }
+  .footer-top { grid-template-columns: 1fr; gap: var(--sp-xl); }
 }
 </style>
