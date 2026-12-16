@@ -366,12 +366,11 @@ import Layout from '../layouts/Layout.astro';
 .hero {
   display: flex;
   flex-direction: column;
-  min-height: 100svh;
 }
 
 /* スライドショー（全画面） */
 .hero-slideshow {
-  flex: 1;
+  height: 100svh;
   position: relative;
   overflow: hidden;
 }
@@ -420,7 +419,7 @@ import Layout from '../layouts/Layout.astro';
 }
 .hero-headline {
   writing-mode: vertical-rl;
-  font-size: clamp(1.6rem, 2.8vw, 2.6rem);
+  font-size: clamp(1.2rem, 1.8vw, 1.8rem);
   font-weight: 400;
   letter-spacing: .18em;
   line-height: 1.4;
@@ -683,7 +682,7 @@ import Layout from '../layouts/Layout.astro';
   .features-grid, .menu-grid, .voice-preview-grid { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 768px) {
-  .hero-headline { font-size: clamp(1.4rem, 5.5vw, 2rem); }
+  .hero-headline { font-size: clamp(1rem, 4.5vw, 1.4rem); }
   .hero-catch { padding-block: var(--sp-2xl); }
   .hero-catch-inner { gap: var(--sp-md); }
   .concept-inner, .profile-inner, .access-inner { grid-template-columns: 1fr; }
