@@ -76,8 +76,8 @@ const faqs = [
     <div class="container cta-center">
       <p class="section-label">contact</p>
       <div class="divider"></div>
-      <p>解決しないご質問は、お気軽にお問い合わせください。</p>
-      <a href="/contact" class="btn btn-accent">お問い合わせはこちら</a>
+      <p>解決しないご質問は、<br class="sp-br" />お気軽にお問い合わせください。</p>
+      <a href="/contact" class="btn btn-teal">お問い合わせはこちら</a>
     </div>
   </section>
 
@@ -145,5 +145,22 @@ details[open] .faq-icon::after { transform: translateX(-50%) rotate(90deg); opac
 
 .cta-center { display: flex; flex-direction: column; align-items: center; gap: var(--sp-md); text-align: center; }
 .cta-center p { font-size: var(--text-md); line-height: 2; }
+
+.btn-teal {
+  background: var(--accent);
+  color: var(--white);
+  border-color: var(--accent);
+  font-weight: 500;
+}
+.btn-teal:hover {
+  background: transparent;
+  color: var(--accent);
+  opacity: 1;
+}
+
+.sp-br { display: none; }
+@media (max-width: 768px) {
+  .sp-br { display: block; }
+}
 
 </style>
