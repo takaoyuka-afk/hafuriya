@@ -262,8 +262,8 @@ const categoriesData = categories.map(cat => ({
     <div class="container cta-center">
       <p class="section-label">contact</p>
       <div class="divider"></div>
-      <p>あなたのお悩みも、一緒に探っていきましょう。</p>
-      <a href="/contact" class="btn btn-accent">ご予約はこちら</a>
+      <p>あなたのお悩みも、<br class="sp-br" />一緒に探っていきましょう。</p>
+      <a href="/contact" class="btn btn-teal">ご予約はこちら</a>
     </div>
   </section>
 
@@ -378,9 +378,12 @@ const categoriesData = categories.map(cat => ({
 .cta-center { display: flex; flex-direction: column; align-items: center; gap: var(--sp-md); text-align: center; }
 .cta-center p { font-size: var(--text-md); line-height: 2; }
 
+.sp-br { display: none; }
+
 /* ─── Responsive ─── */
 @media (max-width: 768px) {
   .voice-grid { grid-template-columns: 1fr; }
   .category-nav-list { grid-template-columns: repeat(2, 1fr); }
+  .sp-br { display: block; }
 }
 </style>
