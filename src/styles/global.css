@@ -122,7 +122,7 @@ a:hover { opacity: .7; }
   letter-spacing: .15em;
   border: 1px solid currentColor;
   cursor: pointer;
-  transition: background var(--transition), color var(--transition);
+  transition: background var(--transition), color var(--transition), border-color var(--transition), transform var(--transition);
 }
 
 .btn-accent {
@@ -190,9 +190,10 @@ a:hover { opacity: .7; }
   font-weight: 500;
 }
 .btn-dark:hover {
-  background: #333;
-  border-color: #333;
+  background: #222;
+  border-color: #fff;
   opacity: 1;
+  transform: translateY(-2px);
 }
 
 .sp-br { display: none; }
