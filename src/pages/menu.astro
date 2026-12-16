@@ -190,12 +190,12 @@ import Breadcrumb from '../components/Breadcrumb.astro';
     <div class="container cta-center">
       <p class="section-label">reservation</p>
       <div class="divider"></div>
-      <h2 class="section-title vertical">ご予約・<br>お問い合わせ</h2>
-      <p>料金の詳細やご不明な点は、お気軽にお問い合わせください。</p>
+      <h2 class="section-title vertical cta-title">ご予約<br>お問い合わせ</h2>
+      <p>料金の詳細やご不明な点は、<br class="sp-br" />お気軽にお問い合わせください。</p>
       <div class="cta-btns">
-        <a href="/contact" class="btn btn-accent">ウェブ予約フォーム</a>
+        <a href="/contact" class="btn btn-teal">Web予約フォーム</a>
         <a href="https://s.lmes.jp/landing-qr/2008346574-nobP7yVk?uLand=L017rk"
-          target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+          target="_blank" rel="noopener noreferrer" class="btn btn-dark">
           公式LINEはこちら
         </a>
       </div>
@@ -250,6 +250,13 @@ import Breadcrumb from '../components/Breadcrumb.astro';
 .cta-center { display: flex; flex-direction: column; align-items: center; gap: var(--sp-md); text-align: center; }
 .cta-center p { font-size: var(--text-md); line-height: 2; }
 .cta-btns { display: flex; gap: var(--sp-md); flex-wrap: wrap; justify-content: center; margin-top: var(--sp-md); }
+.cta-title { text-align: start; }
+.sp-br { display: none; }
+@media (max-width: 768px) {
+  .sp-br { display: block; }
+  .cta-btns { flex-direction: column; width: 100%; }
+  .cta-btns .btn { width: 100%; justify-content: center; }
+}
 
 .hoshi-quote {
   font-size: var(--text-lg);

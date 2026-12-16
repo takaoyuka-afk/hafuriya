@@ -170,3 +170,27 @@ a:hover { opacity: .7; }
   border-color: #111a16;
   opacity: 1;
 }
+
+.btn-teal {
+  background: var(--accent);
+  color: var(--white);
+  border-color: var(--accent);
+  font-weight: 500;
+}
+.btn-teal:hover {
+  background: transparent;
+  color: var(--accent);
+  opacity: 1;
+}
+
+.btn-dark {
+  background: #4a4a4a;
+  color: var(--white);
+  border-color: #4a4a4a;
+  font-weight: 500;
+}
+.btn-dark:hover {
+  background: #333;
+  border-color: #333;
+  opacity: 1;
+}
