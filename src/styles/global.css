@@ -202,6 +202,7 @@ a:hover { opacity: .7; }
 
 /* ─── CTA section utilities ─── */
 .bg-dark { background: var(--base-dark); }
+.cta-title { text-align: start; }
 .cta-center {
   display: flex;
   flex-direction: column;
