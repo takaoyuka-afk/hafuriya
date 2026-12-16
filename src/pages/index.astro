@@ -31,7 +31,6 @@ import Layout from '../layouts/Layout.astro';
     <!-- キャッチコピー（メインビジュアル下・縦書きセンター） -->
     <div class="hero-catch">
       <div class="hero-catch-inner">
-        <img src="/mark.png" alt="" class="hero-catch-emblem" aria-hidden="true" />
         <div class="hero-copy">
           <p class="hero-sub-copy">手がかりは、<br>あなたの中に。</p>
           <h1 class="hero-headline">なぜ今、<br>その不調が<br>おきているのか。</h1>
@@ -413,12 +412,6 @@ import Layout from '../layouts/Layout.astro';
   align-items: center;
   gap: var(--sp-xl);
 }
-.hero-catch-emblem {
-  width: 72px;
-  height: auto;
-  filter: brightness(0) invert(1);
-  flex-shrink: 0;
-}
 .hero-copy {
   display: flex;
   flex-direction: row;
@@ -693,7 +686,6 @@ import Layout from '../layouts/Layout.astro';
   .hero-headline { font-size: clamp(1.4rem, 5.5vw, 2rem); }
   .hero-catch { padding-block: var(--sp-2xl); }
   .hero-catch-inner { gap: var(--sp-md); }
-  .hero-catch-emblem { width: 48px; }
   .concept-inner, .profile-inner, .access-inner { grid-template-columns: 1fr; }
   .profile-img-wrap, .profile-body { order: 0; }
   .features-grid, .menu-grid, .voice-preview-grid { grid-template-columns: 1fr; }
