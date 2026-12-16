@@ -199,3 +199,25 @@ a:hover { opacity: .7; }
 @media (max-width: 768px) {
   .sp-br { display: block; }
 }
+
+/* ─── CTA section utilities ─── */
+.bg-dark { background: var(--base-dark); }
+.cta-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-md);
+  text-align: center;
+}
+.cta-center p { font-size: var(--text-md); line-height: 2; }
+.cta-btns {
+  display: flex;
+  gap: var(--sp-md);
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: var(--sp-md);
+}
+@media (max-width: 768px) {
+  .cta-btns { flex-direction: column; width: 100%; }
+  .cta-btns .btn { width: 100%; justify-content: center; }
+}
