@@ -26,6 +26,8 @@ import Layout from '../layouts/Layout.astro';
         <button class="slide-dot" data-index="1"></button>
         <button class="slide-dot" data-index="2"></button>
       </div>
+
+      <a href="/contact" class="btn btn-teal hero-cta">ご予約はこちら</a>
     </div>
 
     <!-- キャッチコピー（メインビジュアル下・縦書きセンター） -->
@@ -38,10 +40,6 @@ import Layout from '../layouts/Layout.astro';
       </div>
     </div>
 
-    <!-- ティールバンド -->
-    <div class="hero-band-bottom">
-      <a href="/contact" class="btn btn-outline-white">ご予約はこちら</a>
-    </div>
 
   </section>
 
@@ -459,14 +457,12 @@ import Layout from '../layouts/Layout.astro';
   transform: scale(1.3);
 }
 
-/* ティールバンド */
-.hero-band-bottom {
-  background: var(--accent);
-  height: 68px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
+/* ヒーロー左下CTA */
+.hero-cta {
+  position: absolute;
+  bottom: var(--sp-xl);
+  left: var(--sp-xl);
+  z-index: 10;
 }
 
 /* ─── 共通 ─── */
@@ -685,6 +681,7 @@ import Layout from '../layouts/Layout.astro';
   .hero-headline { font-size: clamp(1rem, 4.5vw, 1.4rem); }
   .hero-catch { padding-block: var(--sp-2xl); }
   .hero-catch-inner { gap: var(--sp-md); }
+  .hero-cta { display: none; }
   .concept-inner, .profile-inner, .access-inner { grid-template-columns: 1fr; }
   .profile-img-wrap, .profile-body { order: 0; }
   .features-grid, .menu-grid, .voice-preview-grid { grid-template-columns: 1fr; }
