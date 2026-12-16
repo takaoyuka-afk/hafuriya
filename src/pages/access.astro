@@ -61,7 +61,21 @@ import Breadcrumb from '../components/Breadcrumb.astro';
           <p class="note-sub">※駐車場についてはお問い合わせください</p>
         </div>
 
-        <a href="/contact" class="btn btn-accent">ご予約はこちら</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad bg-dark">
+    <div class="container cta-center">
+      <p class="section-label">reservation</p>
+      <div class="divider"></div>
+      <p>はじめての方も、お気軽にご連絡ください。</p>
+      <div class="cta-btns">
+        <a href="/contact" class="btn btn-teal">Web予約フォーム</a>
+        <a href="https://s.lmes.jp/landing-qr/2008346574-nobP7yVk?uLand=L017rk"
+          target="_blank" rel="noopener noreferrer" class="btn btn-dark">
+          公式LINEはこちら
+        </a>
       </div>
     </div>
   </section>
@@ -82,6 +96,10 @@ import Breadcrumb from '../components/Breadcrumb.astro';
 .page-title { font-size: var(--text-2xl); font-weight: 300; letter-spacing: .15em; }
 
 .section-pad { padding-block: var(--sp-3xl); }
+.bg-dark { background: var(--base-dark); }
+.cta-center { display: flex; flex-direction: column; align-items: center; gap: var(--sp-md); text-align: center; }
+.cta-center p { font-size: var(--text-md); line-height: 2; }
+.cta-btns { display: flex; gap: var(--sp-md); flex-wrap: wrap; justify-content: center; margin-top: var(--sp-md); }
 
 .access-grid {
   display: grid;
