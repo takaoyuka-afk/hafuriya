@@ -50,8 +50,9 @@ import Breadcrumb from '../components/Breadcrumb.astro';
           rel="noopener noreferrer"
           class="btn btn-accent"
         >
-          予約サイトへ
+          日付を選ぶ
         </a>
+        <p class="reserve-note">（予約専用ページが開きます）</p>
       </div>
 
       <div class="contact-divider"><span>ご予約前のお問い合わせ</span></div>
@@ -146,6 +147,7 @@ import Breadcrumb from '../components/Breadcrumb.astro';
 
 .contact-block { display: flex; flex-direction: column; gap: var(--sp-md); }
 .contact-desc { font-size: var(--text-sm); line-height: 2.1; letter-spacing: .05em; color: var(--text-light); }
+.reserve-note { font-size: var(--text-xs); color: var(--text-light); letter-spacing: .05em; margin-top: calc(var(--sp-md) * -0.5); }
 
 .btn-line {
   display: inline-flex;
