@@ -85,7 +85,8 @@ import Breadcrumb from '../components/Breadcrumb.astro';
           <div class="profile-card-body">
             <p class="section-label">representative</p>
             <div class="divider-h"></div>
-            <h2 class="section-title">代表 太田正芳</h2>
+            <p class="profile-role">代表</p>
+            <h2 class="section-title">太田正芳</h2>
             <p>
               東京都杉並区久我山にて「漢方舎はふり屋」を営んでいます。店舗のコンセプトは「神社」。訪れた方が静かに自分と向き合えるような空間づくりを大切にしています。
             </p>
@@ -100,7 +101,8 @@ import Breadcrumb from '../components/Breadcrumb.astro';
           <div class="profile-card-body">
             <p class="section-label">staff</p>
             <div class="divider-h"></div>
-            <h2 class="section-title">店舗管理者 太田さとみ</h2>
+            <p class="profile-role">店舗管理者</p>
+            <h2 class="section-title">太田さとみ</h2>
             <p>
               「なぜ今その不調が起きているのか」を一緒に探していくことを大切にしています。体調だけでなく、食事・睡眠・ストレスなど生活全体を丁寧にお伺いしながら、東洋医学の知識と「星詠み」を活用した独自のサポートで、あなたが自分の力で健康を取り戻せるようお手伝いします。
             </p>
@@ -223,6 +225,7 @@ import Breadcrumb from '../components/Breadcrumb.astro';
   padding-top: var(--sp-xl);
 }
 .profile-card-body p { line-height: 2.1; letter-spacing: .05em; }
+.profile-role { font-size: var(--text-sm); letter-spacing: .2em; color: var(--accent); }
 
 /* ─── 共通 ─── */
 .text-body {
