@@ -73,6 +73,11 @@ import Breadcrumb from '../components/Breadcrumb.astro';
   <!-- ④ プロフィール：2人を横並びカード型（bg-dark） -->
   <section class="section-pad bg-dark">
     <div class="container">
+      <div class="profile-head">
+        <p class="section-label">profile</p>
+        <div class="divider"></div>
+        <h2 class="section-title vertical cta-title">プロフィール</h2>
+      </div>
       <div class="profile-cards">
 
         <div class="profile-card">
@@ -187,6 +192,14 @@ import Breadcrumb from '../components/Breadcrumb.astro';
 }
 
 /* ─── ④ プロフィールカード ─── */
+.profile-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-md);
+  text-align: center;
+  margin-bottom: var(--sp-2xl);
+}
 .profile-cards {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -197,8 +210,8 @@ import Breadcrumb from '../components/Breadcrumb.astro';
   flex-direction: column;
 }
 .profile-card-img {
-  width: 100%;
-  aspect-ratio: 3 / 4;
+  width: 240px;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
   display: block;
 }
