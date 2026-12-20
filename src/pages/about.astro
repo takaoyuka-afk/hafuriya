@@ -12,7 +12,7 @@ import Breadcrumb from '../components/Breadcrumb.astro';
     <h1 class="page-title">はふり屋について</h1>
   </div>
 
-  <!-- コンセプト -->
+  <!-- ① 私たちの考え方：写真50% + テキスト50% -->
   <section class="section-pad">
     <div class="container content-grid">
       <img src="/images/about-philosophy.jpg" alt="私たちの考え方" class="side-img side-photo" />
@@ -31,7 +31,7 @@ import Breadcrumb from '../components/Breadcrumb.astro';
     </div>
   </section>
 
-  <!-- カウンセリングについて -->
+  <!-- ② カウンセリング：テキスト50% + 写真50%（bg-dark） -->
   <section class="section-pad bg-dark">
     <div class="container content-grid reverse">
       <div class="text-body">
@@ -49,10 +49,10 @@ import Breadcrumb from '../components/Breadcrumb.astro';
     </div>
   </section>
 
-  <!-- 星詠みについて -->
-  <section class="section-pad">
-    <div class="container content-grid">
-      <img src="/images/hoshiyomi-session.jpg" alt="星詠みセッション" class="side-img side-photo" />
+  <!-- ③ 星詠み：非対称グリッド（写真60% + テキスト40%） -->
+  <section class="section-pad hoshi-section">
+    <div class="container hoshi-grid">
+      <img src="/images/hoshiyomi-session.jpg" alt="星詠みセッション" class="hoshi-img" />
       <div class="text-body">
         <p class="section-label">original approach</p>
         <div class="divider-h"></div>
@@ -70,55 +70,58 @@ import Breadcrumb from '../components/Breadcrumb.astro';
     </div>
   </section>
 
-  <!-- 代表プロフィール -->
+  <!-- ④ プロフィール：2人を横並びカード型（bg-dark） -->
   <section class="section-pad bg-dark">
-    <div class="container content-grid">
-      <img src="/images/profile-masayoshi.jpg" alt="代表 太田正芳" class="side-img profile-img-shape side-photo" />
-      <div class="text-body">
-        <p class="section-label">profile</p>
-        <div class="divider-h"></div>
-        <h2 class="section-title">代表 太田正芳</h2>
-        <p>
-          東京都杉並区久我山にて「漢方舎はふり屋」を営んでいます。店舗のコンセプトは「神社」。訪れた方が静かに自分と向き合えるような空間づくりを大切にしています。
-        </p>
-        <p>
-          漢方薬の販売にとどまらず、東洋医学の視点から食養生・生活習慣のアドバイスを行い、お客様一人ひとりが自らの力で健康を回復できるよう、伴走型のサポートを行っています。
-        </p>
-      </div>
-    </div>
-  </section>
+    <div class="container">
+      <div class="profile-cards">
 
-  <!-- 店舗管理者プロフィール -->
-  <section class="section-pad">
-    <div class="container content-grid">
-      <img src="/images/profile-satomi.jpg" alt="店舗管理者 太田さとみ" class="side-img profile-img-shape side-photo" />
-      <div class="text-body">
-        <p class="section-label">staff</p>
-        <div class="divider-h"></div>
-        <h2 class="section-title">店舗管理者 太田さとみ</h2>
-        <p>
-          「なぜ今その不調が起きているのか」を一緒に探していくことを大切にしています。体調だけでなく、食事・睡眠・ストレスなど生活全体を丁寧にお伺いしながら、東洋医学の知識と「星詠み」を活用した独自のサポートで、あなたが自分の力で健康を取り戻せるようお手伝いします。
-        </p>
-        <div class="sns-links">
-          <a href="https://www.instagram.com/kampo_hafuriya/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-              <circle cx="12" cy="12" r="4.5"/>
-              <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/>
-            </svg>
-          </a>
-          <a href="https://note.com/hafuriya" target="_blank" rel="noopener noreferrer" aria-label="note">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true">
-              <path d="M15.59 3H4.41A1.41 1.41 0 0 0 3 4.41v15.18A1.41 1.41 0 0 0 4.41 21h15.18A1.41 1.41 0 0 0 21 19.59V8.41L15.59 3zM9 17H7v-2h2v2zm0-4H7v-2h2v2zm0-4H7V7h2v2zm5 8h-3v-2h3v2zm0-4h-3v-2h3v2zm0-4h-3V7h3v2zm2-5.59V9h3.59L16 3.41z"/>
-            </svg>
-          </a>
-          <a href="https://www.youtube.com/@kanpo_hafuriya" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20.05 12 20.05 12 20.05s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/>
-              <polygon points="9.75 15.02 15.5 12 9.75 8.98" fill="currentColor" stroke="none"/>
-            </svg>
-          </a>
+        <div class="profile-card">
+          <img src="/images/profile-masayoshi.jpg" alt="代表 太田正芳" class="profile-card-img" />
+          <div class="profile-card-body">
+            <p class="section-label">representative</p>
+            <div class="divider-h"></div>
+            <h2 class="section-title">代表 太田正芳</h2>
+            <p>
+              東京都杉並区久我山にて「漢方舎はふり屋」を営んでいます。店舗のコンセプトは「神社」。訪れた方が静かに自分と向き合えるような空間づくりを大切にしています。
+            </p>
+            <p>
+              漢方薬の販売にとどまらず、東洋医学の視点から食養生・生活習慣のアドバイスを行い、お客様一人ひとりが自らの力で健康を回復できるよう、伴走型のサポートを行っています。
+            </p>
+          </div>
         </div>
+
+        <div class="profile-card">
+          <img src="/images/profile-satomi.jpg" alt="店舗管理者 太田さとみ" class="profile-card-img" />
+          <div class="profile-card-body">
+            <p class="section-label">staff</p>
+            <div class="divider-h"></div>
+            <h2 class="section-title">店舗管理者 太田さとみ</h2>
+            <p>
+              「なぜ今その不調が起きているのか」を一緒に探していくことを大切にしています。体調だけでなく、食事・睡眠・ストレスなど生活全体を丁寧にお伺いしながら、東洋医学の知識と「星詠み」を活用した独自のサポートで、あなたが自分の力で健康を取り戻せるようお手伝いします。
+            </p>
+            <div class="sns-links">
+              <a href="https://www.instagram.com/kampo_hafuriya/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                  <circle cx="12" cy="12" r="4.5"/>
+                  <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/>
+                </svg>
+              </a>
+              <a href="https://note.com/hafuriya" target="_blank" rel="noopener noreferrer" aria-label="note">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true">
+                  <path d="M15.59 3H4.41A1.41 1.41 0 0 0 3 4.41v15.18A1.41 1.41 0 0 0 4.41 21h15.18A1.41 1.41 0 0 0 21 19.59V8.41L15.59 3zM9 17H7v-2h2v2zm0-4H7v-2h2v2zm0-4H7V7h2v2zm5 8h-3v-2h3v2zm0-4h-3v-2h3v2zm0-4h-3V7h3v2zm2-5.59V9h3.59L16 3.41z"/>
+                </svg>
+              </a>
+              <a href="https://www.youtube.com/@kanpo_hafuriya" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20.05 12 20.05 12 20.05s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/>
+                  <polygon points="9.75 15.02 15.5 12 9.75 8.98" fill="currentColor" stroke="none"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
       </div>
     </div>
   </section>
@@ -155,6 +158,7 @@ import Breadcrumb from '../components/Breadcrumb.astro';
 .section-pad { padding-block: var(--sp-3xl); }
 .bg-dark { background: var(--base-dark); }
 
+/* ─── ① ② 2カラムグリッド（均等） ─── */
 .content-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -166,8 +170,47 @@ import Breadcrumb from '../components/Breadcrumb.astro';
 
 .side-img { aspect-ratio: 4 / 5; }
 .side-photo { width: 100%; object-fit: cover; display: block; }
-.profile-img-shape { aspect-ratio: 3 / 4; }
 
+/* ─── ③ 星詠み：非対称グリッド ─── */
+.hoshi-section { background: var(--base); }
+.hoshi-grid {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: var(--sp-2xl);
+  align-items: center;
+}
+.hoshi-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+/* ─── ④ プロフィールカード ─── */
+.profile-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-2xl);
+}
+.profile-card {
+  display: flex;
+  flex-direction: column;
+}
+.profile-card-img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  display: block;
+}
+.profile-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-md);
+  padding-top: var(--sp-xl);
+}
+.profile-card-body p { line-height: 2.1; letter-spacing: .05em; }
+
+/* ─── 共通 ─── */
 .text-body {
   display: flex;
   flex-direction: column;
@@ -176,32 +219,6 @@ import Breadcrumb from '../components/Breadcrumb.astro';
 .text-body p { line-height: 2.1; letter-spacing: .05em; }
 
 .divider-h { width: 3rem; height: 1px; background: var(--accent); margin-block: var(--sp-sm); }
-
-.narrow-body {
-  max-width: 680px;
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-md);
-}
-.narrow-body p { line-height: 2.1; letter-spacing: .05em; }
-
-.placeholder-img {
-  width: 100%;
-  background: linear-gradient(135deg, #2C3B35 0%, #1E2420 100%);
-  position: relative;
-  overflow: hidden;
-}
-.placeholder-img::after {
-  content: '写真準備中';
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: rgba(255,255,255,.2);
-  font-size: var(--text-sm);
-  letter-spacing: .2em;
-}
 
 .sns-links {
   display: flex;
@@ -215,7 +232,8 @@ import Breadcrumb from '../components/Breadcrumb.astro';
 
 @media (max-width: 768px) {
   .content-grid { grid-template-columns: 1fr; }
-  .content-grid.reverse .text-body,
-  .content-grid.reverse .placeholder-img { order: 0; }
+  .content-grid.reverse .text-body { order: 0; }
+  .hoshi-grid { grid-template-columns: 1fr; }
+  .profile-cards { grid-template-columns: 1fr; }
 }
 </style>
