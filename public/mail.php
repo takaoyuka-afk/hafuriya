@@ -27,7 +27,7 @@ if (preg_match('/[\r\n]/', $name) || preg_match('/[\r\n]/', $email)) {
     exit;
 }
 
-$to      = 'medi.hafuriya@gmail.com';
+$to      = 'takaoyuka@gmail.com';
 $subject = '【漢方舎はふり屋】お問い合わせが届きました';
 $body    = "お名前：{$name}\nメールアドレス：{$email}\n\nお問い合わせ内容：\n{$message}";
 $headers = implode("\r\n", [
