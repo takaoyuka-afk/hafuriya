@@ -67,8 +67,7 @@ import Breadcrumb from '../components/Breadcrumb.astro';
           2営業日以内にメールにてご返信いたします。
         </p>
 
-        <form class="contact-form" name="inquiry" method="POST" data-netlify="true">
-          <input type="hidden" name="form-name" value="inquiry" />
+        <form class="contact-form" action="/mail.php" method="POST">
 
           <div class="form-group">
             <label for="name" class="form-label">お名前 <span class="required">必須</span></label>

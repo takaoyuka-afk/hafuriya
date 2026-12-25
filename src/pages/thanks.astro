@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+---
+
+<Layout title="お問い合わせありがとうございます" description="お問い合わせを受け付けました。">
+
+  <Breadcrumb items={[{ label: 'ホーム', href: '/' }, { label: 'お問い合わせ', href: '/contact/' }, { label: 'ありがとうございます' }]} />
+
+  <div class="thanks-wrap">
+    <p class="section-label">thank you</p>
+    <div class="divider"></div>
+    <h1 class="thanks-title">お問い合わせ<br>ありがとうございます</h1>
+    <p class="thanks-body">内容を確認の上、2営業日以内にご返信いたします。<br>しばらくお待ちください。</p>
+    <a href="/" class="btn btn-teal">トップページへ戻る</a>
+  </div>
+
+</Layout>
+
+<style>
+.thanks-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--sp-lg);
+  padding-block: var(--sp-3xl);
+  padding-inline: var(--sp-lg);
+  min-height: 60vh;
+  justify-content: center;
+}
+.divider { width: 3rem; height: 1px; background: var(--accent); }
+.thanks-title { font-size: var(--text-2xl); font-weight: 300; letter-spacing: .15em; line-height: 1.8; }
+.thanks-body { font-size: var(--text-sm); line-height: 2.1; letter-spacing: .05em; color: var(--text-light); }
+</style>
