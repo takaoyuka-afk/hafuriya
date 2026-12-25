@@ -32,7 +32,6 @@ $body    = "お名前：{$name}\nメールアドレス：{$email}\n\nお問い�
 $headers = implode("\r\n", [
     'From: noreply@hafuriya.com',
     "Reply-To: {$email}",
-    'Content-Type: text/plain; charset=UTF-8',
 ]);
 
 $sent = mb_send_mail($to, $subject, $body, $headers, '-f noreply@hafuriya.com');
@@ -47,7 +46,6 @@ $reply_subject = '【漢方舎はふり屋】お問い合わせを受け付け�
 $reply_body    = "{$name} 様\n\nお問い合わせいただきありがとうございます。\n漢方舎はふり屋です。\n\n以下の内容でお問い合わせを受け付けました。\n2営業日以内にご返信いたします。\n\n--------------------\n{$message}\n--------------------\n\n漢方舎はふり屋\nhttps://hafuriya.com";
 $reply_headers = implode("\r\n", [
     'From: noreply@hafuriya.com',
-    'Content-Type: text/plain; charset=UTF-8',
 ]);
 
 mb_send_mail($email, $reply_subject, $reply_body, $reply_headers, '-f noreply@hafuriya.com');
