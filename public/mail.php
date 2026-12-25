@@ -21,7 +21,6 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     exit;
 }
 
-// ヘッダーインジェクション対策
 if (preg_match('/[\r\n]/', $name) || preg_match('/[\r\n]/', $email)) {
     header('Location: /contact/?error=invalid');
     exit;
@@ -36,7 +35,7 @@ $headers = implode("\r\n", [
     'Content-Type: text/plain; charset=UTF-8',
 ]);
 
-$sent = mb_send_mail($to, $subject, $body, $headers);
+$sent = mb_send_mail($to, $subject, $body, $headers, '-f noreply@hafuriya.com');
 
 if (!$sent) {
     header('Location: /contact/?error=send');
@@ -51,7 +50,7 @@ $reply_headers = implode("\r\n", [
     'Content-Type: text/plain; charset=UTF-8',
 ]);
 
-mb_send_mail($email, $reply_subject, $reply_body, $reply_headers);
+mb_send_mail($email, $reply_subject, $reply_body, $reply_headers, '-f noreply@hafuriya.com');
 
 header('Location: /thanks/');
 exit;
