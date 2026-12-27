@@ -343,6 +343,11 @@ import Breadcrumb from '../components/Breadcrumb.astro';
   .products-grid { grid-template-columns: 1fr; }
   .cta-btns { flex-direction: column; width: 100%; }
   .cta-btns .btn { width: 100%; justify-content: center; }
-  .hoshi-table td:last-child { display: none; }
+  .hoshi-table thead { display: none; }
+  .hoshi-table tr { display: block; border-bottom: 1px solid var(--border); padding-block: var(--sp-md); }
+  .hoshi-table td { display: block; border: none; padding: .2em 0; }
+  .hoshi-table td:first-child { font-weight: 500; }
+  .hoshi-table .hoshi-price { color: var(--accent); }
+  .hoshi-table td:last-child { font-size: var(--text-xs); color: var(--text-light); margin-top: .3em; }
 }
 </style>
